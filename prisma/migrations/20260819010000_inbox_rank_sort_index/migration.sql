@@ -1,0 +1,53 @@
+-- R4 — the index the money-ranked inbox list actually sorts by.
+--
+-- ADDITIVE ONLY. One CREATE INDEX, no data change, no constraint, no policy.
+-- Rollback is `DROP INDEX "InboxItem_orgId_priorityRank_exposureBand_exposureCents_pri_idx";`
+-- and nothing depends on it beyond query speed.
+--
+-- ---------------------------------------------------------------------------
+-- WHY THIS EXISTS: A MEASUREMENT, NOT A PREFERENCE
+-- ---------------------------------------------------------------------------
+-- R2 shipped
+--   ("orgId","state","priorityRank","exposureBand","exposureCents" DESC,
+--    "priorityAt","id")
+-- on the premise that it "carries the whole sort key". It does — but ONLY when
+-- `state` is a single equality. The read path's `open` view spans FOUR states
+-- (Open / Processing / Escalated / Blocked), so its predicate is
+-- `state IN (...)`, and a btree scan with an ARRAY key on a MIDDLE column cannot
+-- emit rows ordered by the columns that follow it. Postgres then sorts.
+--
+-- MEASURED on a disposable PostgreSQL 17.11 cluster, 1,000 seeded InboxItem
+-- rows, ANALYZE'd, EXPLAIN over the exact SQL Prisma emits for
+-- `listInboxItems` (captured from `log_min_duration_statement = 0`):
+--
+--   state IN ('Open','Processing','Escalated','Blocked')
+--     → Limit → Sort → Seq Scan on "InboxItem"
+--     → with enable_seqscan=off: Limit → Sort → Index Scan using
+--       "InboxItem_orgId_kind_state_priorityRank_idx"   (STILL a Sort)
+--
+--   state = 'Open'
+--     → Limit → Index Scan using
+--       "InboxItem_orgId_state_priorityRank_exposureBand_exposureCen_idx"
+--       (no Sort — the R2 index does work, for a single state)
+--
+--   with THIS index
+--     → Limit → Index Scan using
+--       "InboxItem_orgId_priorityRank_exposureBand_exposureCents_pri_idx"
+--       Index Cond: ("orgId" = $1)
+--       Filter: (state = ANY (...) AND "createdAt" <= $2)
+--       (no Sort)
+--
+-- Without it the money-ranked list sorts the tenant's ENTIRE open set in memory
+-- on every page, so page latency grows with the tenant instead of with the page.
+-- `src/lib/inbox/read-plan.db.test.ts` re-runs the comparison against a real
+-- database so this claim cannot rot into a comment (DEFECT_LOG C-20).
+--
+-- THE R2 INDEX IS NOT REPLACED AND NOT DROPPED: it still serves single-state
+-- reads and leads with `state` for narrowed counts. This one is a second access
+-- path, not a correction of the first.
+--
+-- Index name is Prisma's own generated name (`prisma migrate diff`), so the
+-- schema and the database agree and a later `migrate dev` finds no drift.
+
+CREATE INDEX "InboxItem_orgId_priorityRank_exposureBand_exposureCents_pri_idx"
+  ON "InboxItem"("orgId", "priorityRank", "exposureBand", "exposureCents" DESC, "priorityAt", "id");

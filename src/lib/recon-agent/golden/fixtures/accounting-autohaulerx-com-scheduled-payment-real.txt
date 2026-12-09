@@ -1,0 +1,21 @@
+Subject: AHX Load #129668 - Scheduled Payment Notification
+You received a payment!
+
+Load *#129668*
+
+Manifest *#AHXM104374*
+
+*Company:* JKX Logistics LLC *Payment Method:* ACH *Payment Due Date:* 08/19/2026
+
+ 
+
+Redacted, ST 00000   Hamburg,  14075 
+
+  
+
+Billing Information Subtotal: $500     *Total:* $475
+
+This is an automatically generated e-mail, please do not reply.
+
+Sincerely,
+Auto Hauler Exchange

@@ -1,0 +1,131 @@
+- Repo: src/lib/pti-templates-carhaul.ts (CARHAUL_V1_SECTIONS — 10 sections / 49 items / 17 critical)
+- Repo: src/lib/pti-templates.ts (PTI_TEMPLATE_VERSION, seed aggregator)
+- Repo: src/lib/pti-seed.ts (ensureActivePtiTemplate seeds max(version)+1 only when no active template)
+- Repo: src/lib/pti.ts (submitPti: isActive:true lookup at :134, hasDefects/safeToOperate derivation :166-178, OOS grounding :231-246, flaggedQuick audit)
+- Repo: src/lib/pti-validation.ts (validatePtiItemsAgainstTemplate totality + critical Fail ⇒ note + OutOfService)
+- Repo: src/lib/pti-day.ts (PTI_QUICK_THRESHOLD_SEC = 60)
+- Repo: src/lib/pti-queries.ts (getPtiToday — no last inspection / open defects returned)
+- Repo: src/lib/pti-defects.ts (listOpenPtiDefects owner/admin only; markPtiDefectRepaired)
+- Repo: src/lib/mobile/pti-contract.ts (wire types, PTI_DEFECT_SEVERITIES, PTI_DEFECT_STATUSES, PTI_EQUIPMENT_EMPTY_REASONS)
+- Repo: src/lib/mobile/capabilities.ts (pti.submit, pti.defects.manage)
+- Repo: src/app/api/mobile/v1/pti/route.ts (signature PNG required, ≤2MB, putDocument)
+- Repo: prisma/schema.prisma:5286-5480 (PtiChecklistTemplate, PtiInspection incl. signedAt/Lat/Lng/Ip/UserAgent, PtiItemResult, PtiPhoto, PtiDefect)
+- Repo: apps/mobile/src/screens/pti-checklist-screen.tsx (chip rail, per-section paging, secondary 'Confirm section clear', '0 of 49 answered')
+- Repo: apps/mobile/src/screens/pti-item-row.tsx (Pass/Fail/N/A segmented control, severity chips, critical OOS lock)
+- Repo: apps/mobile/src/screens/pti-review-screen.tsx (SignatureField inline in FieldScreen at :441; submit via signatureRef.capture())
+- Repo: apps/mobile/src/screens/pti-today-card.tsx ('49 checks')
+- Repo: apps/mobile/src/design/inspection/signature-field.tsx (PanResponder + SVG, setPaths per move, 152pt canvas, captureRef export)
+- Repo: apps/mobile/src/design/mobile-components.tsx:82-125 (FieldScreen wraps a ScrollView)
+- Repo: apps/mobile/src/app/_layout.tsx (root orientation portrait_up; inspection/[id]/camera = fullScreenModal + landscape + headerShown:false)
+- Repo: apps/mobile/src/pti/pti-domain.ts (confirmSectionClear, isAnswerValid, defectSummary, isSafeToOperate)
+- Repo: apps/mobile/src/pti/pti-repository.ts (stagePtiSignature durableCopy, queuePtiSubmission; expo-file-system File/Paths API)
+- Repo: apps/mobile/src/pti/pti-transport.ts:48-69 (throws without signatureUri; posts signature.png image/png)
+- Repo: apps/mobile/src/pti/pti-schemas.ts (z.object strips unknown keys — additive template fields are safe)
+- Repo: apps/mobile/src/pti/use-pti.ts + providers/sync-invalidation.ts (ptiTodayQueryKey / ptiHistoryQueryKey invalidation)
+- Repo: apps/mobile/src/inspection/use-camera-zoom.ts + screens/guided-inspection-camera-screen.tsx (RNGH Gesture + reanimated + runOnJS precedent; router.back() hand-off)
+- Repo: apps/mobile/package.json (expo ~57.0.14, react-native 0.86.2, RNGH ~2.32.0, reanimated 4.5.1, worklets 0.10.1, react-native-svg 15.15.4, view-shot 5.1.0; no Skia/WebView)
+- Repo: apps/mobile/app.json (orientation: default)
+- Repo: apps/mobile/vitest.config.ts (node environment, no renderer) + src/design/inspection/inspection-components.guard.test.ts (source-guard idiom)
+- Repo: apps/mobile/scripts/check-loc.mjs (600-line ceiling)
+- Repo: docs/DEFECT_LOG.md (C-1, C-2, C-4, C-8, C-18, C-26, C-45 native-dependency launch gate)
+- Repo: docs/mobile/launch-readiness-2026-09-08/slop-wave/E-pti.md and docs/handoffs/2026-09-08-mobile-launch-readiness.md
+- https://www.law.cornell.edu/cfr/text/49/396.11
+- https://www.law.cornell.edu/cfr/text/49/396.13
+- https://www.law.cornell.edu/cfr/text/49/392.7
+- https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol5/xml/CFR-2025-title49-vol5-sec396-11.xml
+- https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol5/xml/CFR-2025-title49-vol5-sec393-95.xml
+- https://www.law.cornell.edu/cfr/text/49/393.75
+- https://www.law.cornell.edu/cfr/text/49/393.128
+- https://www.law.cornell.edu/cfr/text/49/393.130
+- https://www.law.cornell.edu/cfr/text/49/393.104
+- https://www.law.cornell.edu/cfr/text/49/392.9
+- https://www.ecfr.gov/current/title-49/section-390.32
+- https://www.govinfo.gov/content/pkg/FR-2014-12-18/html/2014-29331.htm
+- https://www.govinfo.gov/content/pkg/FR-2020-08-18/html/2020-15667.htm
+- https://www.govinfo.gov/content/pkg/FR-2026-02-19/html/2026-03264.htm
+- https://www.federalregister.gov/documents/full_text/text/2024/10/22/2024-24326.txt
+- https://www.law.cornell.edu/regulations/california/13-CCR-1215
+- https://cvsa.org/news/2026-oosc/
+- https://www.wcoastent.com/wp-content/uploads/2022/03/2013-Operators-Manual.pdf (Cottrell operator's manual pp.18-22)
+- https://heavyvehicleinspection.com/blog/post/auto-hauler-inspection-car-carrier-dot
+- https://superdispatch.com/blog/fmcsa-pre-trip-inspection/
+- https://www.pa.gov/content/dam/copapwp-pagov/en/dmv/documents/driver-services/commercial-drivers/pub%20223%20-%20section%202.pdf (CDL manual §2.1.5 seven-step inspection)
+- https://www.jjkeller.com/news/article/Transportation-s-annual-checkup-2025-Roadcheck-results_id-af9a3ae6-16d4-4ddc-fa85-17a99c325061
+- https://kb.samsara.com/hc/en-us/articles/12017949275405-View-or-Complete-a-DVIR
+- https://kb.samsara.com/hc/en-us/articles/43217017570829-View-or-Complete-a-DVIR-in-DVIR-2-0
+- https://kb.samsara.com/hc/en-us/articles/115000771767-Driver-Vehicle-Inspection-Reports-DVIRs
+- https://www.samsara.com/pdf/docs/driver-reference-card.pdf
+- https://developers.samsara.com/reference/getdefecttypes
+- https://developers.samsara.com/reference/getdvirs
+- https://helpcenter.gomotive.com/hc/en-us/articles/31217111225885-Conducting-Inspections
+- https://helpcenter.gomotive.com/hc/en-us/articles/30870666684957-Inspections
+- https://helpcenter.gomotive.com/hc/en-us/articles/31043392861597-Inspection-Settings
+- https://helpcenter.gomotive.com/hc/en-us/articles/21036297370269-Driver-Vehicle-Inspection-Report-DVIR-Timer
+- https://gomotive.com/blog/dvir-guide/
+- https://help.fleetio.com/fleetio-go-for-operators/submit-inspections-in-fleetio-go
+- https://help.fleetio.com/inspections/inspections-item-failures
+- https://help.fleetio.com/en_US/fleetio-go-for-account-owners-admins/use-fleetio-go-offline
+- https://help.whiparound.com/en/articles/2897017-compliance-settings-on-forms
+- https://help.whiparound.com/en/articles/11473090-what-s-new-at-whip-around-2025-product-releases
+- https://support.geotab.com/help/geotab-drive/asset-inspections/performing-an-asset-inspection
+- https://support.geotab.com/help/geotab-drive/asset-inspections/certifying-a-previous-inspection
+- https://www.geotab.com/blog/geotab-drive-updates-2103/
+- https://eld.fmcsa.dot.gov/File/Index/0d018ba5-446a-89c9-e053-0100007fcc7a (Geotab Drive FMCSA driver guide)
+- https://reveal-help.verizonconnect.com/hc/en-us/articles/360011424559-Inspect-your-vehicle
+- https://knowledge.transflo.com/telematics/Content/06tele/hos/hos-eld-inspection-driver.htm
+- https://www.zonar.com/qa/prevent-pencil-whipping-inspections
+- https://www.toolworksapp.com/blog/vehicle-inspection-and-dvir-checklists
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC6658283/ (JMIR 2019 sequential checklist study)
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC3050460/ (feedback raised checklist accuracy 38%→~100%)
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC5759243/ (20.7% reported-yes-not-done)
+- https://ntrs.nasa.gov/api/citations/20110011145/downloads/20110011145.pdf (NASA checklist deviations)
+- https://journals.sagepub.com/doi/10.1177/001872089303500209 (Degani & Wiener 1993)
+- https://aeasseincludes.assp.org/professionalsafety/pastissues/059/02/F3_VPLudwig_0214.pdf (Anatomy of Pencil Whipping)
+- https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php
+- https://www.uxmatters.com/mt/archives/2017/07/design-for-fingers-touch-and-people-part-3.php
+- https://developer.apple.com/design/human-interface-guidelines/buttons
+- https://developer.apple.com/design/human-interface-guidelines/accessibility
+- https://developer.apple.com/design/human-interface-guidelines/progress-indicators
+- https://support.google.com/accessibility/android/answer/7101858
+- https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html
+- https://www.nngroup.com/articles/wizards/
+- https://reactnative.dev/docs/gesture-responder-system (onResponderTerminationRequest semantics)
+- https://reactnative.dev/docs/panresponder
+- https://github.com/YanYuanFE/react-native-signature-canvas/issues/238
+- https://github.com/YanYuanFE/react-native-signature-canvas/issues/112
+- https://github.com/YanYuanFE/react-native-signature-canvas/issues/368
+- https://github.com/YanYuanFE/react-native-signature-canvas/issues/378
+- https://github.com/react-native-webview/react-native-webview/pull/3880
+- https://github.com/react-native-webview/react-native-webview/issues/1670
+- https://github.com/react-native-webview/react-native-webview/issues/2387
+- https://github.com/expo/expo/blob/sdk-57/packages/expo/bundledNativeModules.json
+- https://expo.dev/changelog/sdk-57
+- https://reactnative.dev/blog/2025/10/08/react-native-0.82
+- https://www.npmjs.com/package/@shopify/react-native-skia
+- https://shopify.github.io/react-native-skia/docs/shapes/path-migration/
+- https://github.com/Shopify/react-native-skia/blob/main/apps/example/src/Examples/Chat/ChatScreen/DrawingOverlay.tsx
+- https://shopify.github.io/react-native-skia/docs/animations/gestures/
+- https://shopify.github.io/react-native-skia/docs/canvas/rendering-modes/
+- https://shopify.github.io/react-native-skia/docs/canvas/overview/
+- https://github.com/Shopify/react-native-skia/discussions/2513
+- https://github.com/Shopify/react-native-skia/discussions/1989
+- https://github.com/Shopify/react-native-skia/issues/1811
+- https://github.com/Shopify/react-native-skia/issues/1513
+- https://github.com/Shopify/react-native-skia/blob/main/packages/skia/src/skia/types/Image/Image.ts
+- https://github.com/Shopify/react-native-skia/releases
+- https://github.com/keithluchtel/react-native-signature/blob/main/lib/src/components/Canvas.tsx
+- https://spin.atomicobject.com/react-native-skia/
+- https://docs.swmansion.com/react-native-gesture-handler/docs/2.x/gestures/pan-gesture/
+- https://docs.swmansion.com/react-native-gesture-handler/docs/2.x/gestures/native-gesture/
+- https://docs.swmansion.com/react-native-gesture-handler/docs/2.x/fundamentals/gesture-composition/
+- https://github.com/software-mansion/react-native-gesture-handler/blob/main/packages/react-native-gesture-handler/android/src/main/java/com/swmansion/gesturehandler/core/PanGestureHandler.kt
+- https://github.com/software-mansion/react-native-gesture-handler/blob/main/packages/react-native-gesture-handler/apple/Handlers/RNPanHandler.m
+- https://reactnavigation.org/docs/native-stack-navigator/#orientation
+- https://docs.expo.dev/versions/v57.0.0/config/app/#orientation
+- https://docs.expo.dev/versions/v57.0.0/sdk/filesystem/
+- https://docs.expo.dev/versions/v57.0.0/sdk/screen-orientation/
+- https://support.docusign.com/s/articles/How-do-I-change-my-signature-or-adopt-a-custom-signature-iOS-Android?language=en_US
+- https://support.onfleet.com/hc/en-us/articles/10348848090644-Proof-of-Delivery
+- https://www.npmjs.com/package/@equinor/react-native-skia-draw
+- https://www.npmjs.com/package/@sourcetoad/react-native-sketch-canvas

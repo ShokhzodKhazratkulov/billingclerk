@@ -1,0 +1,4 @@
+Subject: Payment confirmation for load 771842
+Payment was sent on 05/14/2026 for load #771842 in the amount of $3,200.00.
+Wire instructions: Bank of America, routing 021000322, account ****5678.
+ACH remittance instructions attached. Confirm payment received at your convenience.

@@ -1,0 +1,38 @@
+Subject: Payment confirmed - Your purchase is completed
+logo
+
+PAYMENT CONFIRMED - YOUR PURCHASE IS COMPLETE
+
+Dear Jkx Logistics LLC,
+Thank you for completing your purchase.
+Payment details:
+Payment time
+Jul 06, 03:32 PM
+Payment amount
+US$11,675.00
+Payment method
+visa **** 8402
+Invoice details:
+Invoice number
+RBUS-2606-0015-026
+Total invoice amount
+US$11,675.00
+Amount paid
+US$11,675.00
+Pickup is now available for your item(s). Please arrange pick up to avoid
+incurring storage fees.
+Arrange pickup
+
+*All dates are in Central Time
+
+QUESTIONS ABOUT YOUR PURCHASE?
+
+We’ve got answers. Log into
+
+your account for details on this purchase. If you still need assistance, please
+contact us at the email address listed below or see our FAQs
+.
+redacted-1@example.com [redacted-1@example.com]
+
+Ritchie Bros. Auctioneers (America) Inc.
+100 Redacted St, Redacted, ST 00000, USA

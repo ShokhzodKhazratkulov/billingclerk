@@ -1,0 +1,119 @@
+appId: com.billingclerk.ios
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: "More", timeout: 30000 }
+- tapOn: "More"
+- scrollUntilVisible: { element: { text: "Driver" }, direction: DOWN }
+- tapOn: "Driver"
+- tapOn: "Today"
+- tapOn: "Start Pre-trip inspection"
+- extendedWaitUntil: { visible: "Confirm section clear", timeout: 10000 }
+
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Engine Compartment" }, direction: DOWN }
+- swipe: { direction: UP, duration: 300 }
+- tapOn: "Next: Engine Compartment"
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- swipe: { direction: DOWN, duration: 300 }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Tires & Wheels" }, direction: DOWN }
+- swipe: { direction: UP, duration: 300 }
+- tapOn: "Next: Tires & Wheels"
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- swipe: { direction: DOWN, duration: 300 }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Brakes & Air" }, direction: DOWN }
+- swipe: { direction: UP, duration: 300 }
+- tapOn: "Next: Brakes & Air"
+- scrollUntilVisible:
+    element:
+      id: "pti-result-chambers-fail"
+    direction: DOWN
+- swipe: { direction: DOWN, duration: 300 }
+- tapOn:
+    id: "pti-result-chambers-fail"
+- scrollUntilVisible:
+    element:
+      id: "pti-critical-oos-lock"
+    direction: DOWN
+- assertVisible:
+    id: "pti-critical-oos-lock"
+- scrollUntilVisible:
+    element:
+      id: "pti-note-chambers"
+    direction: UP
+- swipe: { direction: DOWN, duration: 300 }
+- tapOn:
+    id: "pti-note-chambers"
+- inputText: "Cracked"
+- hideKeyboard
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- swipe: { direction: DOWN, duration: 300 }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Lights" }, direction: DOWN }
+- swipe: { direction: UP, duration: 300 }
+- tapOn: "Next: Lights"
+
+# Complete the remaining sections with one deliberate clear decision each.
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- swipe: { direction: DOWN, duration: 300 }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Cab" }, direction: DOWN }
+- swipe: { direction: UP, duration: 300 }
+- tapOn: "Next: Cab"
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- swipe: { direction: DOWN, duration: 300 }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Decks & Hydraulics" }, direction: DOWN }
+- swipe: { direction: UP, duration: 300 }
+- tapOn: "Next: Decks & Hydraulics"
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- swipe: { direction: DOWN, duration: 300 }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Cargo Securement" }, direction: DOWN }
+- swipe: { direction: UP, duration: 300 }
+- tapOn: "Next: Cargo Securement"
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- swipe: { direction: DOWN, duration: 300 }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Height & Clearance" }, direction: DOWN }
+- swipe: { direction: UP, duration: 300 }
+- tapOn: "Next: Height & Clearance"
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- swipe: { direction: DOWN, duration: 300 }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Emergency Kit" }, direction: DOWN }
+- swipe: { direction: UP, duration: 300 }
+- tapOn: "Next: Emergency Kit"
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- swipe: { direction: DOWN, duration: 300 }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Review & sign" }, direction: DOWN }
+- swipe: { direction: UP, duration: 300 }
+- tapOn: "Review & sign"
+- assertVisible: "NOT safe to operate — out-of-service defect present"
+- scrollUntilVisible:
+    element:
+      text: "Driver signature drawing area"
+    direction: DOWN
+    centerElement: true
+- swipe:
+    from:
+      text: "Driver signature drawing area"
+    direction: RIGHT
+    duration: 800
+- scrollUntilVisible:
+    element:
+      text: "Submit & place rig out of service"
+    direction: DOWN
+- assertVisible: "Submit & place rig out of service"
+- takeScreenshot: "phase-pti-critical-failure-review"
+- tapOn: "Submit & place rig out of service"
+- extendedWaitUntil:
+    visible: "Inspection logged"
+    timeout: 15000
+- assertVisible:
+    id: "pti-server-confirmed"
+- assertVisible: "1"
+- takeScreenshot: "phase-pti-critical-failure-confirmed"

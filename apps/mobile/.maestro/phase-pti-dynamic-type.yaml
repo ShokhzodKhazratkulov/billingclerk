@@ -1,0 +1,23 @@
+appId: com.billingclerk.ios
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: "More", timeout: 30000 }
+- tapOn: "More"
+- scrollUntilVisible: { element: { text: "Driver" }, direction: DOWN }
+- tapOn: "Driver"
+- tapOn: "Today"
+- tapOn: "Start Pre-trip inspection"
+- scrollUntilVisible:
+    element:
+      text: "Confirm section clear"
+    direction: DOWN
+- assertVisible: "Approach & Front"
+- assertVisible: "Confirm section clear"
+- tapOn: "Confirm section clear"
+- swipe: { direction: UP, duration: 700 }
+- swipe: { direction: UP, duration: 700 }
+- swipe: { direction: UP, duration: 700 }
+- swipe: { direction: UP, duration: 700 }
+- assertVisible: "Next: Engine Compartment"
+- takeScreenshot: "phase-pti-dynamic-type"

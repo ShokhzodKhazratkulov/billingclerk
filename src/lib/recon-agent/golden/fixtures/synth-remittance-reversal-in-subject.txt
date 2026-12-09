@@ -1,0 +1,4 @@
+Subject: Payment including reversal of earlier shortpay
+Payment was sent on 09/03/2026 for order #772210 in the amount of $1,150.00.
+Order 772211 was also paid, $1,050.00, on 09/03/2026.
+This batch includes a reversal of an earlier shortpay on your account.

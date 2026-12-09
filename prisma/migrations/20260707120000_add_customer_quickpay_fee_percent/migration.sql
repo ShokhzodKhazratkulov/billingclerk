@@ -1,0 +1,11 @@
+-- P0-2 (financial-architecture-audit §2): Customer.quickPayFeePercent — the
+-- factoring/QuickPay fee this broker withholds, as a PERCENTAGE 0–100 (NOT money,
+-- documented like Driver.marginPercent). Additive + nullable: existing brokers
+-- default to no factoring, so the QBO paid read-back keeps its exact-zero-balance
+-- rule for them. Only a broker with a fee > 0 opts into the short-pay tolerance
+-- (an RPM QuickPay invoice paid at (100 − fee)% counts collected within the fee).
+--
+-- NO RLS block: Customer already carries the tenant_isolation policy from the
+-- baseline — adding a nullable column changes no policy and creates no coverage gap.
+-- AlterTable
+ALTER TABLE "Customer" ADD COLUMN     "quickPayFeePercent" DOUBLE PRECISION;

@@ -1,0 +1,26 @@
+[https://4588895.app.netsuite.com/core/media/media.nl?id=902&c=4588895&h=gGWGlRCW41eFVUOAk7OjNexH53e6liS7A_HnF-V_hPsbZxLg]
+ACV Auctions, Inc.
+100 Redacted St, Redacted, ST 00000
+#321
+Redacted, ST 00000
+United States Payment Voucher
+
+
+
+Bill To Remittance Note AMOUNT JKX Logistics LLC
+100 Redacted St, Redacted, ST 00000 Apt 15
+Redacted, ST 00000
+United States Payment will be credited to your bank account. $555.00
+
+
+Reference Number Payment Date Currency 00023942/269 7/27/2026 USD
+
+
+Date Bill # Order ID VIN Make Model Amount Due Payment Amt 7/27/2026 Bill
+#15943983-T 94644547 WVWGU7AN0DE561569 Volkswagen CC $265.00 $265.00 7/27/2026
+Bill #15937697-T 83297269 1C4RJFBG2KC696010 Jeep Grand Cherokee $290.00 $290.00
+  Amount $555.00
+
+
+
+For inquiries, please call or email redacted-1@example.com</a

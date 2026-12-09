@@ -1,0 +1,117 @@
+appId: com.billingclerk.ios
+---
+- launchApp:
+    clearState: true
+- openLink: billingclerk://design-system
+- tapOn:
+    text: "Open"
+    optional: true
+- assertVisible: "System gallery"
+- assertVisible: "Operational color"
+- takeScreenshot: "phase-3-gallery-top"
+- scrollUntilVisible:
+    element:
+      text: "Load and vehicle row"
+    direction: DOWN
+- assertVisible: "Load and vehicle row"
+- scrollUntilVisible:
+    element:
+      text: "Stop timeline"
+    direction: DOWN
+- assertVisible: "Stop timeline"
+- scrollUntilVisible:
+    element:
+      text: "NEXT REQUIRED ACTION"
+    direction: DOWN
+- assertVisible: "NEXT REQUIRED ACTION"
+- scrollUntilVisible:
+    element:
+      text: "Evidence grid"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "No photos captured"
+    direction: DOWN
+- assertVisible: "No photos captured"
+- takeScreenshot: "phase-3-gallery-evidence"
+- scrollUntilVisible:
+    element:
+      text: "Damage annotation"
+    direction: DOWN
+- assertVisible: "Damage annotation"
+- scrollUntilVisible:
+    element:
+      text: "Camera evidence"
+    direction: DOWN
+- assertVisible: "Camera evidence"
+- scrollUntilVisible:
+    element:
+      text: "Offline and sync"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "Sync needs attention"
+    direction: DOWN
+- assertVisible: "Sync needs attention"
+- scrollUntilVisible:
+    element:
+      text: "Fields and choices"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "A full legal name is required."
+    direction: DOWN
+- assertVisible: "A full legal name is required."
+- scrollUntilVisible:
+    element:
+      text: "Signature capture"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "Consignee signature saved offline"
+    direction: DOWN
+- assertVisible: "Consignee signature saved offline"
+- scrollUntilVisible:
+    element:
+      text: "System states"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "Offline data"
+    direction: DOWN
+- assertVisible: "Offline data"
+- scrollUntilVisible:
+    element:
+      text: "Completion blocked"
+    direction: DOWN
+- assertVisible: "Completion blocked"
+- scrollUntilVisible:
+    element:
+      text: "Actions"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "Continue inspection"
+    direction: DOWN
+- assertVisible: "Continue inspection"
+- scrollUntilVisible:
+    element:
+      text: "Waiting for upload"
+    direction: DOWN
+- assertVisible: "Waiting for upload"
+- takeScreenshot: "phase-3-gallery-actions"
+- scrollUntilVisible:
+    element:
+      text: "Open form sheet"
+    direction: DOWN
+- tapOn: "Open form sheet"
+- assertVisible: "Inspection exception"
+- assertVisible: "Native form-sheet presentation"
+- tapOn: "Close Inspection exception"
+- scrollUntilVisible:
+    element:
+      text: "Delete evidence"
+    direction: UP
+- tapOn: "Delete evidence"
+- assertVisible: "Delete evidence?"
+- tapOn: "Cancel"

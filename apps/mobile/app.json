@@ -1,0 +1,111 @@
+{
+  "expo": {
+    "name": "Haulspan",
+    "slug": "billing-clerk",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/images/icon.png",
+    "scheme": "billingclerk",
+    "extra": {
+      "enablePushNotifications": true,
+      "releaseApiOrigin": "https://www.haulspan.app",
+      "releaseOriginSourceSha256": "f41b617ead531e28ba8288279c5b328e752c6ef233de8a93b048076ce370cdfb",
+      "releaseRuntimeContract": {
+        "cameraPreview": false,
+        "demoMode": false,
+        "phase5Qa": false,
+        "version": "billingclerk-release-runtime-v1"
+      },
+      "eas": {
+        "projectId": "0eee2070-4d32-4f49-9b54-ad636b1f4054"
+      }
+    },
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "buildNumber": "2609.09.10",
+      "bundleIdentifier": "com.billingclerk.ios",
+      "supportsTablet": true,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "NSCameraUsageDescription": "Haulspan uses the camera to photograph inspection defects and vehicle condition for electronic bills of lading.",
+        "NSLocationWhenInUseUsageDescription": "Haulspan uses your location to attach an optional, auditable location to driver check-ins and signatures.",
+        "NSPhotoLibraryUsageDescription": "Haulspan lets you select vehicle evidence photos when camera capture is unavailable."
+      }
+    },
+    "android": {
+      "package": "com.haulspan.android",
+      "googleServicesFile": "./google-services.json",
+      "versionCode": 12,
+      "adaptiveIcon": {
+        "backgroundColor": "#0B1220",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "READ_EXTERNAL_STORAGE",
+        "READ_MEDIA_IMAGES",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE"
+      ],
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.DUMP"
+      ]
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0B1220",
+          "image": "./assets/images/splash-mark.png",
+          "imageWidth": 160
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Haulspan to capture vehicle condition evidence."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Haulspan to select vehicle condition evidence.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Haulspan to attach location to driver events."
+        }
+      ],
+      "expo-secure-store",
+      "expo-sqlite",
+      [
+        "expo-notifications",
+        { "defaultChannel": "dispatch" }
+      ],
+      "@maplibre/maplibre-react-native",
+      "expo-image"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": false,
+      "onDemandFilesystem": false
+    },
+    "owner": "mytrux"
+  }
+}

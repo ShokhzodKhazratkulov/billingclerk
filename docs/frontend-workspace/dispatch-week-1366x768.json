@@ -1,0 +1,70 @@
+{
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "documentOverflowPx": 0,
+  "gridViewport": {
+    "x": 252.484375,
+    "y": 259.25,
+    "width": 1093.03125,
+    "height": 499.1875,
+    "right": 1345.515625,
+    "bottom": 758.4375
+  },
+  "firstGridY": 259.25,
+  "gridContent": {
+    "x": 253.484375,
+    "y": 260.25,
+    "width": 1688,
+    "height": 721,
+    "right": 1941.484375,
+    "bottom": 981.25
+  },
+  "lastHeader": {
+    "x": 1717.484375,
+    "y": 260.25,
+    "width": 224,
+    "height": 39.5,
+    "right": 1941.484375,
+    "bottom": 299.75
+  },
+  "unusedGridTrackSpacePx": 0,
+  "horizontalOverflowPx": 597,
+  "busyCells": [
+    {
+      "label": "Bulk Driver lane, Mon, Sep 7",
+      "bounds": {
+        "x": 429.484375,
+        "y": 299.75,
+        "width": 184,
+        "height": 427,
+        "right": 613.484375,
+        "bottom": 726.75
+      },
+      "defaultCardCount": 2,
+      "remainingCount": 22,
+      "expansionLabel": "Show 22 more"
+    }
+  ],
+  "undated": {
+    "bounds": {
+      "x": 252.484375,
+      "y": 208,
+      "width": 1093.03125,
+      "height": 39.25,
+      "right": 1345.515625,
+      "bottom": 247.25
+    },
+    "collapsed": true,
+    "summary": "Undated loads (1) Pickup date needed"
+  },
+  "controls": {
+    "x": 252.484375,
+    "y": 168,
+    "width": 1093.03125,
+    "height": 32,
+    "right": 1345.515625,
+    "bottom": 200
+  }
+}

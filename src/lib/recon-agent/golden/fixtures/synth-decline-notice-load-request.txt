@@ -1,0 +1,8 @@
+Subject: Your request for Load 5682436 was declined
+Your request for Load 5682436
+was declined
+Reason
+Broker/Shipper did not provide a reason
+Load ID 5682436
+Requested Payment $550
+Direct deposit · 2 Business Days

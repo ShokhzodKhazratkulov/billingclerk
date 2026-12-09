@@ -1,0 +1,17 @@
+-- InboxCommand.claimedFromState — the item state a command claimed FROM.
+--
+-- ADDITIVE AND NULLABLE ONLY. No RLS change: the table already carries FORCE ROW
+-- LEVEL SECURITY and its `tenant_isolation` policy from
+-- 20260818230000_inbox_spine, and a policy is table-scoped, not column-scoped —
+-- adding a column inherits it unchanged. No index: the only reader is the
+-- reconciler, which already has the row in hand when it needs this value.
+--
+-- WHY IT EXISTS. A crash between a committed local effect and its observation
+-- leaves the item `Processing`, so "what state was this claimed from?" is no
+-- longer answerable from the item row. An unconfirmed observation must restore
+-- the item to where it came from; without this column an aged `Escalated` card
+-- would return as `Open` — a silent de-escalation of the oldest work in the
+-- queue, invisible because both states are individually valid.
+--
+-- Rollback: ALTER TABLE "InboxCommand" DROP COLUMN "claimedFromState";
+ALTER TABLE "InboxCommand" ADD COLUMN "claimedFromState" TEXT;

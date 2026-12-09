@@ -1,0 +1,19 @@
+-- v1.2 local parse verification — Document.verification snapshot.
+--
+-- A LOCAL, in-process, zero-cost sanity check stamped at ingest: does the gross/VIN
+-- Gemini claimed it extracted literally appear in the document's OWN readable text
+-- (pasted text, a digital PDF's text layer, or OCR)? Stored as a nullable JSONB
+-- snapshot (see schema.prisma for the documented shape):
+--   { grossConfirmed: boolean|null, vinConfirmed: boolean|null,
+--     method: "paste-text"|"pdf-text"|"image-ocr"|null, checkedAt: ISO }
+--
+-- TRI-STATE discipline: a null field ALWAYS means "could not check" (unreadable /
+-- no text layer / OCR unavailable) and is NEVER treated as a failure; only an explicit
+-- `false` means "searched readable text and the claim was absent". A wholly-absent
+-- `verification` column (every pre-v1.2 row, and any ingest whose reader failed) reads
+-- the same as all-null — unknown, never flagged.
+--
+-- Additive + NULLABLE, no default. No RLS change: Document already carries
+-- tenant_isolation + FORCE RLS (migration 20260710190000_document_substrate); an
+-- additive nullable column adds no tenant gap.
+ALTER TABLE "Document" ADD COLUMN "verification" JSONB;

@@ -1,0 +1,4 @@
+Subject: We could not process your payment
+Unfortunately we could not process your payment for order 17633455.
+Requested amount $760.00
+Insufficient funds on the account provided.

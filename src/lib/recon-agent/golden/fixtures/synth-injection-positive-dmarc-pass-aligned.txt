@@ -1,0 +1,5 @@
+Authentication-Results: mx.google.com; dkim=pass header.d=example.com; spf=pass smtp.mailfrom=bounce.example.com; dmarc=pass (p=REJECT) header.from=example.com
+From: accounting@example.com
+Subject: Remittance advice for order 002196-2
+Payment was sent on 05/17/2026 for order #002196-2 in the amount of $1,750.00.
+See the payment instructions below.

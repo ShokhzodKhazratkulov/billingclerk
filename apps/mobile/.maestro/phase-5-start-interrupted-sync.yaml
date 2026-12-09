@@ -1,0 +1,39 @@
+appId: com.billingclerk.ios
+---
+- launchApp
+- waitForAnimationToEnd
+
+- tapOn: "More"
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Current scope"
+    commands:
+      - tapOn: "More"
+- assertVisible: "Preview roles"
+- scrollUntilVisible:
+    element:
+      text: "Driver"
+    direction: DOWN
+- tapOn: "Driver"
+- waitForAnimationToEnd
+
+- tapOn: "Loads"
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Preview roles"
+    commands:
+      - tapOn: "Loads"
+- scrollUntilVisible:
+    element:
+      text: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+    direction: DOWN
+- tapOn: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Saved safely on this iPhone"
+    direction: UP
+- tapOn: "Sync"
+- waitForAnimationToEnd

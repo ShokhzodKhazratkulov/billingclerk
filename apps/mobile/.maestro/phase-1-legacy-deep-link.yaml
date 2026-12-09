@@ -1,0 +1,12 @@
+appId: com.billingclerk.ios
+---
+# Run after opening billingclerk://load/load-001 from a terminated app.
+# The legacy singular URL must resolve to the canonical load screen.
+- tapOn:
+    text: "Open"
+    optional: true
+- assertVisible: "BC-10482"
+- assertVisible: "Back to Loads"
+- assertVisible: "Navigate to Pickup"
+- tapOn: "Back to Loads"
+- assertVisible: "Search loads"

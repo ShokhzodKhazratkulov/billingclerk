@@ -1,0 +1,3 @@
+Subject: ACH payment — replaces the voided check from last week
+Payment was issued on 09/07/2026 for order #778001 in the amount of $650.00.
+This ACH payment replaces the voided check we cancelled last week.

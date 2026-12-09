@@ -1,0 +1,3 @@
+Supplier Name,Supplier #,Supplier Site,Payment Number,Payment Date,Payment Currency,Payment Amount,Invoice Number,Invoice Description,Invoice Date,Invoice Amount,Invoice Currency,Inv Amount Withheld,Inv Discount Taken,Inv Amount Paid,Line Amount,Line Description,VIN,Work Order,PO #,Contractor,Week Ending,
+JKX LOGISTICS LLC - PA,90281,RDY-PA-PHILAD-1,63017093,14-AUG-26,USD,1550.00,10639029730	,2HKRW6H39KH214904 Redacted ST 00000 Redacted ST 00000 Operable,13-AUG-26,550.00,USD,,0.00,550.00,550.00,BASE,2HKRW6H39KH214904,,,,,
+JKX LOGISTICS LLC - PA,90281,RDY-PA-PHILAD-1,63017093,14-AUG-26,USD,1550.00,10638608317	,1FT8W4DT3TEC75205 Redacted ST 00000 Redacted ST 00000 Operable,13-AUG-26,1000.00,USD,,0.00,1000.00,1000.00,BASE,1FT8W4DT3TEC75205,,,,,

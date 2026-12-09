@@ -1,0 +1,110 @@
+appId: com.billingclerk.ios
+---
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd
+
+# Owner overview carries the same field-instrument identity as Driver Today.
+- assertVisible: "Morning, Avery"
+- assertVisible: "NEXT DECISION. Review load BC-10476. Baltimore, MD to Charlotte, NC · Auction release pending"
+- assertVisible: "Current scope"
+- assertVisible: "Loads to watch"
+- takeScreenshot: "phase-2-identity-owner-today"
+
+# More is no longer the legacy blue-gray role-chip screen.
+- tapOn: "More"
+- waitForAnimationToEnd
+- assertVisible: "Account & app"
+- assertVisible: "ACTIVE SESSION"
+- assertVisible: "Preview roles"
+- takeScreenshot: "phase-2-identity-more-top"
+- scrollUntilVisible:
+    element:
+      text: "Administrator"
+    direction: DOWN
+- assertVisible: "Administrator"
+- takeScreenshot: "phase-2-identity-more-roles"
+
+# Administrator.
+- tapOn: "Administrator"
+- waitForAnimationToEnd
+- tapOn: "Today"
+- waitForAnimationToEnd
+- assertVisible: "Morning, Jordan"
+- assertVisible: "NEXT DECISION. Review load BC-10476. Baltimore, MD to Charlotte, NC · Auction release pending"
+- assertVisible: "Current scope"
+
+# Dispatcher.
+- tapOn: "More"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Dispatcher"
+    direction: DOWN
+- tapOn: "Dispatcher"
+- waitForAnimationToEnd
+- tapOn: "Today"
+- waitForAnimationToEnd
+- assertVisible: "Morning, Sam"
+- assertVisible: "NEXT DECISION. Review load BC-10476. Baltimore, MD to Charlotte, NC · Auction release pending"
+
+# Accountant preserves financial meaning inside the same identity.
+- tapOn: "More"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Accountant"
+    direction: DOWN
+- tapOn: "Accountant"
+- waitForAnimationToEnd
+- tapOn: "Today"
+- waitForAnimationToEnd
+- assertVisible: "Morning, Priya"
+- assertVisible: "NEXT FINANCIAL CHECK. Review load BC-10476. Baltimore, MD to Charlotte, NC · Auction release pending"
+- assertVisible: "Ready to invoice"
+- assertVisible: "Visible load value"
+- takeScreenshot: "phase-2-identity-accountant-today"
+
+# Driver still renders the original reference screen.
+- tapOn: "More"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Driver"
+    direction: DOWN
+- tapOn: "Driver"
+- waitForAnimationToEnd
+- tapOn: "Today"
+- waitForAnimationToEnd
+- assertVisible: "Morning, Marcus"
+- assertVisible: "Open delivery for load BC-10482"
+- assertVisible: "Route queue"
+
+# Read-only has the same identity without mutation affordances.
+- tapOn: "More"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Read-only"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "Signal Lane · native iOS workspace"
+    direction: DOWN
+- tapOn: "Read-only"
+- waitForAnimationToEnd
+- tapOn: "Overview"
+- waitForAnimationToEnd
+- assertVisible: "Morning, Taylor"
+- assertVisible: "CURRENT FOCUS. View load BC-10476. Baltimore, MD to Charlotte, NC · Auction release pending"
+- assertVisible: "Current scope"
+- takeScreenshot: "phase-2-identity-readonly-overview"
+
+# Loads remains the shared operational queue and More remains reachable.
+- tapOn: "Loads"
+- waitForAnimationToEnd
+- assertVisible: "Search loads"
+- tapOn: "More"
+- waitForAnimationToEnd
+- assertVisible: "Account & app"
+- assertVisible: "ACTIVE SESSION"

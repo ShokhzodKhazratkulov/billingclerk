@@ -1,0 +1,231 @@
+{
+  "application": "http://localhost:3008",
+  "environment": "Isolated PostgreSQL18; synthetic tenant; optimized Next.js build",
+  "checks": [
+    {
+      "route": "/fleet",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "documentStatus": 200,
+      "heading": "Fleet",
+      "geometry": {
+        "documentWidth": 1366,
+        "clientWidth": 1366,
+        "overflow": 0
+      },
+      "operationalContext": [
+        {
+          "text": "Every truck and trailer",
+          "visible": true
+        }
+      ],
+      "httpErrors": [],
+      "pageErrors": [],
+      "blockedWrites": [],
+      "passed": true
+    },
+    {
+      "route": "/safety/insurance",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "documentStatus": 200,
+      "heading": "Insurance",
+      "geometry": {
+        "documentWidth": 1366,
+        "clientWidth": 1366,
+        "overflow": 0
+      },
+      "operationalContext": [
+        {
+          "text": "Expiring policies show here",
+          "visible": true
+        },
+        {
+          "text": "active policies with a premium entered",
+          "visible": true
+        },
+        {
+          "text": "within 30 days",
+          "visible": true
+        }
+      ],
+      "httpErrors": [],
+      "pageErrors": [],
+      "blockedWrites": [],
+      "passed": true
+    },
+    {
+      "route": "/safety/drug-alcohol",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "documentStatus": 200,
+      "heading": "Drug & alcohol program",
+      "geometry": {
+        "documentWidth": 1366,
+        "clientWidth": 1366,
+        "overflow": 0
+      },
+      "operationalContext": [
+        {
+          "text": "The standing is a display \u2014 it does not stop a dispatch.",
+          "visible": true
+        },
+        {
+          "text": "this is the carrier's own copy.",
+          "visible": true
+        },
+        {
+          "text": "Cleared (display)",
+          "visible": true
+        }
+      ],
+      "httpErrors": [],
+      "pageErrors": [],
+      "blockedWrites": [],
+      "passed": true
+    },
+    {
+      "route": "/settings",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "documentStatus": 200,
+      "heading": "Settings",
+      "geometry": {
+        "documentWidth": 1366,
+        "clientWidth": 1366,
+        "overflow": 0
+      },
+      "operationalContext": [
+        {
+          "text": "Profile",
+          "visible": true
+        }
+      ],
+      "httpErrors": [],
+      "pageErrors": [],
+      "blockedWrites": [],
+      "passed": true
+    },
+    {
+      "route": "/fleet",
+      "viewport": {
+        "width": 683,
+        "height": 768
+      },
+      "documentStatus": 200,
+      "heading": "Fleet",
+      "geometry": {
+        "documentWidth": 683,
+        "clientWidth": 683,
+        "overflow": 0
+      },
+      "operationalContext": [
+        {
+          "text": "Every truck and trailer",
+          "visible": true
+        }
+      ],
+      "httpErrors": [],
+      "pageErrors": [],
+      "blockedWrites": [],
+      "passed": true
+    },
+    {
+      "route": "/safety/insurance",
+      "viewport": {
+        "width": 683,
+        "height": 768
+      },
+      "documentStatus": 200,
+      "heading": "Insurance",
+      "geometry": {
+        "documentWidth": 683,
+        "clientWidth": 683,
+        "overflow": 0
+      },
+      "operationalContext": [
+        {
+          "text": "Expiring policies show here",
+          "visible": true
+        },
+        {
+          "text": "active policies with a premium entered",
+          "visible": true
+        },
+        {
+          "text": "within 30 days",
+          "visible": true
+        }
+      ],
+      "httpErrors": [],
+      "pageErrors": [],
+      "blockedWrites": [],
+      "passed": true
+    },
+    {
+      "route": "/safety/drug-alcohol",
+      "viewport": {
+        "width": 683,
+        "height": 768
+      },
+      "documentStatus": 200,
+      "heading": "Drug & alcohol program",
+      "geometry": {
+        "documentWidth": 683,
+        "clientWidth": 683,
+        "overflow": 0
+      },
+      "operationalContext": [
+        {
+          "text": "The standing is a display \u2014 it does not stop a dispatch.",
+          "visible": true
+        },
+        {
+          "text": "this is the carrier's own copy.",
+          "visible": true
+        },
+        {
+          "text": "Cleared (display)",
+          "visible": true
+        }
+      ],
+      "httpErrors": [],
+      "pageErrors": [],
+      "blockedWrites": [],
+      "passed": true
+    },
+    {
+      "route": "/settings",
+      "viewport": {
+        "width": 683,
+        "height": 768
+      },
+      "documentStatus": 200,
+      "heading": "Settings",
+      "geometry": {
+        "documentWidth": 683,
+        "clientWidth": 683,
+        "overflow": 0
+      },
+      "operationalContext": [
+        {
+          "text": "Profile",
+          "visible": true
+        }
+      ],
+      "httpErrors": [],
+      "pageErrors": [],
+      "blockedWrites": [],
+      "passed": true
+    }
+  ],
+  "passed": true
+}

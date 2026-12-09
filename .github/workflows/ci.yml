@@ -1,0 +1,391 @@
+name: CI
+
+on:
+  push:
+    # `release/**` is not decoration. Mobile ships from a release branch and
+    # merging it IS the production deploy, so every MERGED mobile PR (355-357,
+    # 359, 360) targeted `release/mobile-pti-push-20260812` and never `main` —
+    # which meant the `mobile` job below, guards and all, could not fire for a
+    # single one of them even on a runner with credit. The mobile suite then sat
+    # red from #355 to #357 with nothing configured to notice. Gate the branch
+    # the deploy actually comes from, not just the branch that names it.
+    #
+    # Still uncovered, deliberately: a STACKED PR whose base is another
+    # `agent/**` branch fires nothing. #358 was exactly that shape. Widening to
+    # `agent/**` would run the full matrix on every work-in-progress push, so
+    # the gate for a stacked PR is `npm run gate:mobile` locally plus the CI run
+    # it gets once it is retargeted onto the release branch.
+    branches: [main, "release/**"]
+  pull_request:
+    branches: [main, "release/**"]
+
+env:
+  # Throwaway Postgres inside the runner — never a real tenant DB. Having
+  # DATABASE_URL set here is what makes rls-coverage.test.ts actually RUN
+  # (it skipIf(!DATABASE_URL)s): every PR now proves each orgId table ships
+  # with FORCE RLS + a tenant_isolation policy.
+  DATABASE_URL: postgresql://postgres:postgres@localhost:5432/billingclerk_test
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      # The September 14 runner exhausted a 4 GB heap during TypeScript checking.
+      # Match the measured 6 GB ceiling already used by the production build.
+      NODE_OPTIONS: --max-old-space-size=6144
+    services:
+      postgres:
+        # C-66: the gate DB major MUST equal production's (Neon = PostgreSQL
+        # 18, measured 2026-08-30). A PG16 gate hid RESTRICT -> 23001.
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: billingclerk_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # src/lib/migration-contract-window.test.ts (C-65 prevention) reads
+          # `origin/main` and `origin/<PRODUCTION_DEPLOY_BRANCH>` via `git
+          # ls-tree`/`git show` to catch a same-release column/table DROP. A
+          # default (shallow, single-ref) checkout has neither ref locally,
+          # so on a `pull_request` event the guard throws "could not resolve"
+          # — correctly (C-35, never a silent skip), but that means the ONLY
+          # way this class of guard stays exercised in CI is a full fetch.
+          # `npm test` (`vitest run`, this job only — `mobile`'s npm test is
+          # apps/mobile's own suite, `e2e`'s is Playwright) is the sole
+          # consumer of this guard.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          # Match production and the patched HTML parser's supported runtime.
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        # npm install (not ci) to mirror Vercel's lenient resolution. @sentry/nextjs
+        # pulls webpack as a platform-conditional optional dep that the lockfile
+        # generated on macOS omits, which makes the stricter `npm ci` fail on the
+        # Linux runner (EUSAGE: webpack missing from lock). Vercel deploys with
+        # npm install for the same reason.
+        run: npm install --no-audit --no-fund
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Apply migrations to CI Postgres
+        # Real schema + RLS policies for the coverage test to assert against.
+        run: npx prisma migrate deploy
+
+      - name: Bootstrap rls_app role (non-bypass, for RLS behavior test)
+        # Coverage runs as the owner (bypasses RLS) so it can only prove policy
+        # DDL EXISTS. rls-behavior.test.ts connects THROUGH this NOBYPASSRLS role
+        # to prove the policies actually FILTER cross-org. Grants run AFTER migrate
+        # so the tables exist; the password is a throwaway that dies with the job.
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
+            -c "CREATE ROLE rls_app LOGIN PASSWORD 'ci-rls-app-throwaway' NOBYPASSRLS;" \
+            -c "GRANT USAGE ON SCHEMA public TO rls_app;" \
+            -c "GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO rls_app;" \
+            -c "REVOKE UPDATE, DELETE, TRUNCATE ON TABLE public.\"PtiSubmissionFence\", public.\"ExternalInspectionAttestation\", public.\"PtiPolicyException\" FROM rls_app;" \
+            -c "REVOKE DELETE ON TABLE public.\"InvoicePayment\", public.\"RemittanceBatch\", public.\"LoadAccessorial\", public.\"Factor\", public.\"Accident\" FROM rls_app;" \
+            -c "REVOKE UPDATE, DELETE ON TABLE public.\"AccidentPoliceReport\" FROM rls_app;" \
+            -c "REVOKE ALL PRIVILEGES ON TABLE public.\"GmailPushRoutingKey\", public.\"GmailPushRoute\" FROM rls_app;" \
+            -c "GRANT EXECUTE ON FUNCTION public.resolve_gmail_push_route(TEXT) TO rls_app;" \
+            -c "GRANT EXECUTE ON FUNCTION public.transfer_mobile_expo_push_token(TEXT, TEXT, TIMESTAMP WITHOUT TIME ZONE) TO rls_app;" \
+            -c "GRANT EXECUTE ON FUNCTION public.acc1_canonical_writes_enabled() TO rls_app;" \
+            -c "GRANT EXECUTE ON FUNCTION public.invoice_void_writes_enabled() TO rls_app;" \
+            -c "GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO rls_app;"
+
+      - name: Activate ACC-1 in throwaway CI database
+        # The migration deliberately leaves canonical writers disabled for the
+        # production drain. This localhost database is created for this job and
+        # destroyed with it, so exercise the real acknowledgement-gated release
+        # command before application/database tests.
+        run: >-
+          npm run acc1:reconcile-cache --
+          --phase=fork
+          --write
+          --activate
+          --ack=ACC1_CACHE_TO_LEDGER
+          --ack-old-deployment-drained=ACC1_OLD_DEPLOYMENT_DRAINED
+        env:
+          ACC1_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/billingclerk_test
+
+      - name: Prove invoice void compatibility before activation
+        run: npx vitest run src/lib/invoice-void-cutover.db.test.ts
+        env:
+          INVOICE_VOID_UNACTIVATED_TEST: "1"
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/billingclerk_test
+          RLS_APP_DATABASE_URL: postgresql://rls_app:ci-rls-app-throwaway@localhost:5432/billingclerk_test
+
+      - name: Activate invoice voids in throwaway database
+        # Separate from migrate/build: production activation requires old-writer drain.
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/activate-invoice-void.sql
+
+      - name: Lint (hard gate)
+        # Phase-4 type-debt burn-down cleared every eslint ERROR (2026-07-02);
+        # this step now blocks the merge on any new one. Warnings don't fail
+        # the run — but don't add new ones either. Runs through the package.json
+        # `lint` script so CI and local `npm run lint` never drift apart.
+        run: npm run lint
+
+      - name: LOC ceiling (ratchet — hard gate)
+        # Enforces docs/ENGINEERING_STANDARDS.md's "no file over ~600 LOC" limit
+        # as a ratchet: today's known offenders are pinned in scripts/check-loc.mjs's
+        # ALLOWLIST at their current size (measured from the tree, not guessed), so
+        # this does not fail on existing debt. It DOES fail on any brand-new file over
+        # the ceiling, any allowlisted file that grows past its pin, or an allowlisted
+        # file that has shrunk to/under the ceiling and needs its stale entry removed.
+        run: npm run check:loc
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Unit tests (incl. live RLS coverage)
+        # RLS_APP_DATABASE_URL makes rls-behavior.test.ts RUN (it skipIf(!URL)s):
+        # the non-bypass role proves tenant policies FILTER, not just that the DDL
+        # exists. TEST_DATABASE_URL makes the PostgreSQL payment/void and legacy
+        # writer concurrency gates run instead of silently skipping in CI.
+        # DATABASE_URL (owner) stays for coverage + fixture seeding.
+        run: npm test
+        env:
+          RLS_APP_DATABASE_URL: postgresql://rls_app:ci-rls-app-throwaway@localhost:5432/billingclerk_test
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/billingclerk_test
+
+      - name: Cron dispatch PostgreSQL concurrency gate
+        run: npx vitest run src/lib/inbox/tick-dispatch-state.db.test.ts
+        env:
+          DATABASE_URL: postgresql://rls_app:ci-rls-app-throwaway@localhost:5432/billingclerk_test
+          CRON_DISPATCH_TEST_DATABASE_URL: postgresql://rls_app:ci-rls-app-throwaway@localhost:5432/billingclerk_test
+
+      - name: Dependency audit (hard gate)
+        # Include build/test dependencies: a green aggregate must not conceal
+        # known moderate, high, or critical advisories in the release toolchain.
+        run: npm audit --audit-level=moderate
+
+      - name: Build
+        run: npx next build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          # Keep the same ceiling as the typecheck and package.json build.
+          NODE_OPTIONS: --max-old-space-size=6144
+
+  mobile:
+    runs-on: ubuntu-latest
+    env:
+      # Node derives its old-space ceiling from runner RAM (~2 GB on the standard
+      # 7 GB runner). This project's TypeScript program crossed that line on
+      # 2026-08-04 and now exceeds it in BOTH `tsc --noEmit` and `next build`.
+      # Set it once at the job level: a per-step ceiling is whack-a-mole, and the
+      # step that OOMs next is whichever one grows first.
+      NODE_OPTIONS: --max-old-space-size=4096
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+
+      - name: Install mobile dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Resolve shared-contract dependencies (match EAS)
+        # Shared contracts live under root src/lib, outside apps/mobile. EAS's
+        # post-install hook exposes this same locked dependency tree at root;
+        # a fresh CI checkout must do so too, before tsc/lint/tests/bundling.
+        working-directory: .
+        run: ln -s apps/mobile/node_modules node_modules
+
+      - name: Typecheck mobile app
+        run: npm run typecheck
+
+      - name: Lint mobile app and Release guards
+        run: npm run lint
+
+      - name: Enforce mobile source LOC ceiling
+        run: npm run check:loc
+
+      - name: Test mobile app and Release guards
+        run: npm test
+
+      - name: Bundle iOS JavaScript
+        run: npm run bundle:ios
+
+  e2e:
+    runs-on: ubuntu-latest
+    env:
+      # Match the verified web typecheck and production build ceiling.
+      NODE_OPTIONS: --max-old-space-size=6144
+      # Real photo/signature and factor-stamp journeys use disposable local
+      # object storage. These credentials belong only to this throwaway runner.
+      R2_ACCOUNT_ID: ci-local
+      R2_ACCESS_KEY_ID: ci-smoke-storage
+      R2_SECRET_ACCESS_KEY: ci-smoke-storage-throwaway
+      R2_BUCKET: haulspan-ci-evidence
+      R2_ENDPOINT: http://127.0.0.1:9000
+      HAULSPAN_ALLOW_R2_ENDPOINT_OVERRIDE: "1"
+    # This job builds and seeds its own isolated services; run it alongside
+    # verify/mobile. The complete workflow must still pass before promotion.
+    services:
+      postgres:
+        # C-66: the gate DB major MUST equal production's (Neon = PostgreSQL
+        # 18, measured 2026-08-30). A PG16 gate hid RESTRICT -> 23001.
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: billingclerk_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Start disposable object storage
+        run: |
+          docker run --detach --name haulspan-e2e-object-store \
+            --publish 127.0.0.1:9000:9000 \
+            --env "MINIO_ROOT_USER=$R2_ACCESS_KEY_ID" \
+            --env "MINIO_ROOT_PASSWORD=$R2_SECRET_ACCESS_KEY" \
+            quay.io/minio/minio@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e \
+            server /data
+          curl --fail --silent --show-error --retry 20 --retry-delay 1 \
+            --retry-all-errors --max-time 2 \
+            http://127.0.0.1:9000/minio/health/live
+          node --input-type=module <<'NODE'
+          import { S3Client, CreateBucketCommand } from '@aws-sdk/client-s3';
+          if (process.env.R2_ENDPOINT !== 'http://127.0.0.1:9000') {
+            throw new Error('CI object storage must use the runner loopback endpoint.');
+          }
+          const client = new S3Client({
+            endpoint: process.env.R2_ENDPOINT,
+            region: 'auto',
+            forcePathStyle: true,
+            credentials: {
+              accessKeyId: process.env.R2_ACCESS_KEY_ID,
+              secretAccessKey: process.env.R2_SECRET_ACCESS_KEY,
+            },
+          });
+          await client.send(new CreateBucketCommand({ Bucket: process.env.R2_BUCKET }));
+          client.destroy();
+          NODE
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Apply migrations to CI Postgres
+        run: npx prisma migrate deploy
+
+      - name: Bootstrap rls_app role (prod parity)
+        # Prod runs as rls_app (NOBYPASSRLS): tenant policies ENFORCED and
+        # constraint errors surface prod-shaped (live incident 2026-07-02: raw
+        # SQLSTATE 23503 where a superuser connection yields mapped P2003 —
+        # the P2003-only check 500'd in prod while e2e stayed green). Running
+        # the app server under the same role makes that whole divergence class
+        # machine-caught. Grants run AFTER migrate so the tables exist; the
+        # password is a throwaway that dies with the job's container.
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
+            -c "CREATE ROLE rls_app LOGIN PASSWORD 'ci-rls-app-throwaway' NOBYPASSRLS;" \
+            -c "GRANT USAGE ON SCHEMA public TO rls_app;" \
+            -c "GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO rls_app;" \
+            -c "REVOKE UPDATE, DELETE, TRUNCATE ON TABLE public.\"PtiSubmissionFence\", public.\"ExternalInspectionAttestation\", public.\"PtiPolicyException\" FROM rls_app;" \
+            -c "REVOKE DELETE ON TABLE public.\"InvoicePayment\", public.\"RemittanceBatch\", public.\"LoadAccessorial\", public.\"Factor\", public.\"Accident\" FROM rls_app;" \
+            -c "REVOKE UPDATE, DELETE ON TABLE public.\"AccidentPoliceReport\" FROM rls_app;" \
+            -c "REVOKE ALL PRIVILEGES ON TABLE public.\"GmailPushRoutingKey\", public.\"GmailPushRoute\" FROM rls_app;" \
+            -c "GRANT EXECUTE ON FUNCTION public.resolve_gmail_push_route(TEXT) TO rls_app;" \
+            -c "GRANT EXECUTE ON FUNCTION public.transfer_mobile_expo_push_token(TEXT, TEXT, TIMESTAMP WITHOUT TIME ZONE) TO rls_app;" \
+            -c "GRANT EXECUTE ON FUNCTION public.acc1_canonical_writes_enabled() TO rls_app;" \
+            -c "GRANT EXECUTE ON FUNCTION public.invoice_void_writes_enabled() TO rls_app;" \
+            -c "GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO rls_app;"
+
+      - name: Activate ACC-1 in throwaway E2E database
+        run: >-
+          npm run acc1:reconcile-cache --
+          --phase=fork
+          --write
+          --activate
+          --ack=ACC1_CACHE_TO_LEDGER
+          --ack-old-deployment-drained=ACC1_OLD_DEPLOYMENT_DRAINED
+        env:
+          ACC1_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/billingclerk_test
+
+      - name: Prove invoice void compatibility before activation
+        run: npx vitest run src/lib/invoice-void-cutover.db.test.ts
+        env:
+          INVOICE_VOID_UNACTIVATED_TEST: "1"
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/billingclerk_test
+          RLS_APP_DATABASE_URL: postgresql://rls_app:ci-rls-app-throwaway@localhost:5432/billingclerk_test
+
+      - name: Activate invoice voids in throwaway database
+        # Separate from migrate/build: production activation requires old-writer drain.
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/activate-invoice-void.sql
+
+      - name: Build app
+        # Pre-build so Playwright's webServer only has to `next start` —
+        # keeps server startup well inside the config's readiness timeout.
+        run: npx next build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          # Same heap ceiling as the verify job and package.json build.
+          NODE_OPTIONS: --max-old-space-size=6144
+
+      - name: E2E tests
+        run: npx playwright test
+        env:
+          # e2e/env-guard.ts gates the auth bypass: explicit opt-in flag +
+          # localhost DB URL. The secret is CI-only, signs cookies against the
+          # throwaway container DB, and never touches a real environment.
+          E2E_TEST_MODE: "1"
+          E2E_WEBSERVER_CMD: "npx next start -p 3000"
+          # The APP SERVER connects as rls_app (see bootstrap step above);
+          # DATABASE_URL (owner) stays for Playwright's seeding/env-guard.
+          E2E_SERVER_DATABASE_URL: postgresql://rls_app:ci-rls-app-throwaway@localhost:5432/billingclerk_test
+          BETTER_AUTH_SECRET: ci-e2e-only-secret-0000000000000000
+          # Local HMAC fixture only; this cannot authenticate to Telegram.
+          # Both the test signer and app must see it so TMA auth is exercised.
+          TELEGRAM_DRIVER_BOT_TOKEN: "000000:ci-only-synthetic-tma-signing-key"
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: TMA mobile UI tests
+        run: npm run test:tma-ui
+        env:
+          # The TMA lane mocks its APIs and does not seed auth, but the Next.js
+          # server still runs the same boot-time environment validation.
+          BETTER_AUTH_SECRET: ci-tma-only-secret-0000000000000000
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

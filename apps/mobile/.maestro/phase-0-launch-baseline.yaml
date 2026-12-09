@@ -1,0 +1,7 @@
+appId: com.billingclerk.ios
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Good morning, Avery"
+- assertVisible: "Today"
+- takeScreenshot: "/private/tmp/billingclerk-phase0-first-content"

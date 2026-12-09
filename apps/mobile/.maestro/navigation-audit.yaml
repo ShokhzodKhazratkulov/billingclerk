@@ -1,0 +1,24 @@
+appId: com.billingclerk.ios
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Today"
+- assertVisible: "Good morning, Avery"
+- takeScreenshot: "/private/tmp/billingclerk-today-nav-fixed"
+- tapOn: "Loads"
+- assertVisible: "Search loads"
+- tapOn: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+- assertVisible: "Loads"
+- assertVisible: "Navigate to Pickup"
+- tapOn: "Open Delivery inspection for load BC-10482"
+- assertVisible: "Delivery inspection"
+- assertVisible: "Close inspection"
+- takeScreenshot: "/private/tmp/billingclerk-inspection-nav-fixed"
+- tapOn: "Close inspection"
+- assertVisible: "Navigate to Pickup"
+- tapOn: "Loads"
+- assertVisible: "Search loads"
+- tapOn: "More"
+- assertVisible: "Preview every role"
+- tapOn: "Today"
+- assertVisible: "Good morning, Avery"

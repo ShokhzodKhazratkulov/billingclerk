@@ -1,0 +1,7 @@
+import { Platform } from 'react-native';
+
+export const isAndroid = Platform.OS === 'android';
+export const isIOS = Platform.OS === 'ios';
+
+export const platformDeviceName = isAndroid ? 'device' : 'iPhone';
+export const platformDeviceNamePossessive = isAndroid ? 'device’s' : 'iPhone’s';

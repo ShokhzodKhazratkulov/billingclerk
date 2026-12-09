@@ -1,0 +1,4 @@
+Subject: Payment failed for invoice 5142
+Your payment for invoice 5142, order 17612001, could not be processed.
+Amount $1,210.00
+Please update your billing details and try again.

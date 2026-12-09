@@ -1,0 +1,4 @@
+Weekly Remittance Advice
+Load #575112 paid $1,200.00
+Load #100455 was cancelled - no payment
+Load #778899 paid $525.00

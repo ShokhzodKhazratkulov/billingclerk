@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "260615486323",
+    "project_id": "haulspan",
+    "storage_bucket": "haulspan.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:260615486323:android:741d10e939d819b8df2306",
+        "android_client_info": {
+          "package_name": "com.haulspan.android"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCMyNfYMyHAm3qvM23xxocQQ_esb7d-bY0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,152 @@
+      Payment Remittance Advice      *Payment Remittance Advice*
+
+    Jul 31, 2026
+
+ 
+
+ 
+
+   *From Payer*
+
+  Cox Automotive
+
+ 6205 Peachtree Dunwoody RoadFloor 3
+
+ JOHN_DOE_1
+
+ GA
+
+ US
+
+  *To Payee*
+
+  JKX LOGISTICS LLC - PA
+
+ 100 Redacted St, Redacted, ST 00000 Apt 15
+
+ JOHN_DOE_2
+
+ PA
+
+ US
+
+    
+
+  
+
+  *Bank Name*
+
+  BANK OF AMERICA
+
+    
+
+  
+
+  *Bank Account*
+
+  XXXXXXXX4811
+
+    
+
+ The following payment has been remitted.
+
+ 
+
+   *Payment Reference Number*
+
+  19170391
+
+    *Paper Document Number*
+
+  63001468
+
+    *Payment Date*
+
+  Aug 1, 2026
+
+    *Payment Currency*
+
+  USD
+
+    *Payment Amount*
+
+  1,240.00
+
+    
+
+ 
+
+   *Remittance Detail*
+
+  
+
+    *Invoice Number*
+
+  *Invoice Date*
+
+  *Invoice Amount*
+
+  *Currency*
+
+  *Amount Withheld*
+
+  *Discount Taken*
+
+  *Amount Paid*
+
+  *Invoice Description                                             *
+
+    10631010287
+
+  Jul 31, 2026
+
+  500.00
+
+  USD
+
+   .00
+
+  500.00 
+
+  1FMSK8DH9MGC20974:From BAY VILLAGE OH 44                                 
+              
+
+    10632498732
+
+  Jul 31, 2026
+
+  340.00
+
+  USD
+
+   .00
+
+  340.00 
+
+  1FT8W2BT3SED49437:From CARROLLTON OH 446                                 
+              
+
+    10632510139
+
+  Jul 31, 2026
+
+  400.00
+
+  USD
+
+   .00
+
+  400.00 
+
+  1FMUK8KH5TGA68038:Redacted, ST 00000                                  
+              
+
+    
+
+  
+
+  
+
+  *Total*   .00
+
+  1,240.00

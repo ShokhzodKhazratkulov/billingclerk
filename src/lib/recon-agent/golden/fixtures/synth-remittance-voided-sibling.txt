@@ -1,0 +1,4 @@
+Subject: Remittance Advice - week of 09/01
+Order #661001 paid $1,300.00 on 09/01/2026
+Order #661002 was voided - no payment
+Order #661003 paid $875.00 on 09/01/2026

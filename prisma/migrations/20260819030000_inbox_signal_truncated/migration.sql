@@ -1,0 +1,19 @@
+-- InboxSignal.truncated — R8 closure verifier, HOLD review finding #2.
+--
+-- ADDITIVE, DEFAULTED, NOT NULL. Every existing producer's counter is an
+-- exhaustive count() over a bucket window, never a `take`-bounded page, so a
+-- DEFAULT false is correct for every historical row and every non-closure
+-- stream going forward without a backfill.
+--
+-- WHY IT EXISTS. The closure verifier's report reads Open items and recently-
+-- Resolved items with `orderBy: updatedAt asc, take: batchSize`. In REPORT
+-- mode it never writes, so nothing ever advances that ordering — a tenant with
+-- more than `batchSize` qualifying rows would have every call re-scan the
+-- identical head forever, and a report that never reaches the tail is
+-- indistinguishable, from its own bucket, from a report that covered
+-- everything. `truncated = (scanned === batchSize)` makes that distinction
+-- visible on the row itself, not just in a log line nobody is watching when
+-- the D3 enforce-flip decision gets made.
+--
+-- Rollback: ALTER TABLE "InboxSignal" DROP COLUMN "truncated";
+ALTER TABLE "InboxSignal" ADD COLUMN "truncated" BOOLEAN NOT NULL DEFAULT false;

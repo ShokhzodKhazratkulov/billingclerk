@@ -1,0 +1,10 @@
+Bill To    Remittance Note    AMOUNT
+JKX Logistics LLC
+1900 Nester Place Apt 15
+Philadelphia PA 19115
+United States    Payment will be credited to your bank account.    $440.00
+Reference Number    Payment Date    Currency
+00023657/207    7/9/2026    USD
+Date    Bill #    Order ID    VIN    Make    Model    Amount Due    Payment Amt
+7/8/2026    Bill #15828098-T    98599148    2LMPJ8KP2MBL18338    Lincoln    Nautilus    $440.00    $440.00
+     Amount    $440.00

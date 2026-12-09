@@ -1,0 +1,4 @@
+Subject: Returned payment - NSF for order 883311
+Your ACH return notice: the payment for order 883311 was returned.
+Reason: Non-Sufficient Funds (NSF)
+Amount $940.00 has been withdrawn from your account.

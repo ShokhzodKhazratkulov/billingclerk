@@ -1,0 +1,5 @@
+Subject: Payment #4471 has been voided
+Hello,
+Payment #4471 for order 17660012 in the amount of $1,375.00 has been voided.
+The funds will not be deposited. Please contact your broker with questions.
+Direct deposit · reference 00098213

@@ -1,0 +1,10 @@
+appId: com.billingclerk.ios
+---
+- scrollUntilVisible:
+    element:
+      text: "Saved safely on this iPhone"
+    direction: UP
+- tapOn: "Sync"
+- waitForAnimationToEnd
+- assertNotVisible: "Saved safely on this iPhone"
+- takeScreenshot: "phase-5-reconnect-complete"

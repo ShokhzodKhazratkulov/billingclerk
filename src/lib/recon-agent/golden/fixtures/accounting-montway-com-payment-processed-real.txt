@@ -1,0 +1,40 @@
+Subject: Payment processed for Order # 3376456
+We would like to inform you that we have sent you a payment
+
+Dear JKX Logistics LLC, 
+
+We would like to inform you that we have sent you a payment of $400 for Order #3376456. 
+
+The payment was made to your bank account via direct deposit (ACH). Processing times may vary by bank. 
+
+Summary for Order #3376456 
+
+Pick up: 
+Redacted, ST 00000 
+
+Delivery: 
+Redacted, ST 00000 
+
+Vehicle: 
+2026 Ram 1500 
+
+Transport type: 
+JOHN_DOE_1
+
+Vehicle condition: 
+JOHN_DOE_2
+
+If you have any questions, please do not hesitate to contact us via: 
+
+E-mail 
+redacted-1@example.com 
+
+JOHN_DOE_3
+555-0100 
+
+JOHN_DOE_4
+
+Montway Auto Transport
+
+ 
+redacted-2@example.com http://www.montway.com/

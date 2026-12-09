@@ -1,0 +1,89 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# playwright e2e — generated artifacts + the signed-session storageState (a real
+# credential; must NEVER be committed)
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/e2e/.auth/
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (real secrets ignored; the template IS committed)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# prisma generated
+/src/generated/client
+/src/generated/prisma
+
+# database files
+/prisma/dev.db
+/prisma/dev.db-journal
+dev.db
+dev.db-journal
+
+# logs
+agent.log
+next_ui.log
+*.log
+
+# uploads
+/uploads/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.gstack/
+
+# Mobile phase-verification screenshots. Maestro and simctl write these to the
+# working directory, which is the repo root or apps/mobile depending on where
+# the flow was run. Disposable run output, not artifacts anything references.
+# Scoped to those two directories so real shipped assets under
+# apps/mobile/assets/** are never matched.
+/phase-*.png
+/apps/mobile/phase-*.png
+.audit-build/
+
+# Xcode DerivedData for apps/mobile/ios, written here when a build is driven
+# from the repo root rather than from Xcode's own default location. 2.4 GB of
+# ModuleCache/SDKStatCaches — machine-local build output, never an artifact.
+.claude-dd/

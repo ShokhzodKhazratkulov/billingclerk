@@ -1,0 +1,25 @@
+appId: com.billingclerk.ios
+---
+- launchApp:
+    clearState: true
+- tapOn: "More"
+- scrollUntilVisible:
+    element:
+      text: "Driver"
+    direction: DOWN
+- tapOn: "Driver"
+- tapOn: "Today"
+- assertVisible: "Morning, Marcus"
+- assertVisible: "Open delivery for load BC-10482"
+- takeScreenshot: "phase-2-driver-today-dynamic-type-top"
+- scrollUntilVisible:
+    element:
+      text: "Route queue"
+    direction: DOWN
+- assertVisible: "Route queue"
+- scrollUntilVisible:
+    element:
+      text: "Today’s numbers"
+    direction: DOWN
+- assertVisible: "Today’s numbers"
+- takeScreenshot: "phase-2-driver-today-dynamic-type-bottom"

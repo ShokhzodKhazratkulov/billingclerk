@@ -1,0 +1,26 @@
+appId: com.billingclerk.ios
+---
+- launchApp:
+    clearState: true
+- tapOn: "Loads"
+- assertVisible: "Search loads"
+- assertVisible: "2 visible in your scope"
+- assertVisible: "1 load at risk"
+- assertVisible: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+- takeScreenshot: "phase-2-loads"
+- tapOn: "Filter At risk"
+- assertVisible: "Open load BC-10476, from Baltimore, MD to Charlotte, NC"
+- assertNotVisible: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+- tapOn: "Search loads"
+- inputText: "not-a-load"
+- assertVisible: "No matching loads"
+- eraseText
+- hideKeyboard
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Filter Active"
+    direction: UP
+- tapOn: "Filter Active"
+- assertVisible: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+- assertVisible: "Open load BC-10491, from Newark, NJ to Richmond, VA"

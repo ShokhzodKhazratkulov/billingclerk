@@ -1,0 +1,44 @@
+appId: com.billingclerk.ios
+---
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd
+- assertVisible: "Morning, Avery"
+- assertVisible: "NEXT DECISION. Review load BC-10476. Baltimore, MD to Charlotte, NC · Auction release pending"
+- scrollUntilVisible:
+    element:
+      text: "Current scope"
+    direction: DOWN
+- assertVisible: "Current scope"
+- scrollUntilVisible:
+    element:
+      text: "Loads to watch"
+    direction: DOWN
+- assertVisible: "Loads to watch"
+- takeScreenshot: "phase-2-identity-owner-dynamic-type"
+- tapOn: "More"
+- waitForAnimationToEnd
+- assertVisible: "Account & app"
+- assertVisible: "ACTIVE SESSION"
+- scrollUntilVisible:
+    element:
+      text: "Read-only"
+    direction: DOWN
+- assertVisible: "Read-only"
+- scrollUntilVisible:
+    element:
+      text: "Product"
+    direction: DOWN
+- assertVisible: "Haulspan iOS"
+- scrollUntilVisible:
+    element:
+      text: "Workspace"
+    direction: DOWN
+- assertVisible: "Signal Lane Transport"
+- scrollUntilVisible:
+    element:
+      text: "Signal Lane · native iOS workspace"
+    direction: DOWN
+- assertVisible: "Workspace"
+- assertVisible: "Signal Lane Transport"
+- takeScreenshot: "phase-2-identity-more-dynamic-type"

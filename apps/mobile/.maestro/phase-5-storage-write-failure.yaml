@@ -1,0 +1,17 @@
+appId: com.billingclerk.ios
+---
+# Run with one baseline photo committed and failNextStoreWrite armed after the
+# launch lifecycle settled. The separate assertion flow runs after simctl
+# foregrounds the app from the system Photos picker.
+- openLink: billingclerk://inspection/load-002?phase=Pickup&vehicleId=qa-storage-write
+- tapOn:
+    text: "Open"
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Choose Front from Photos"
+    direction: DOWN
+- tapOn: "Choose Front from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd

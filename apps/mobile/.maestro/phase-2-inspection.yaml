@@ -1,0 +1,40 @@
+appId: com.billingclerk.ios
+---
+- launchApp:
+    clearState: true
+- tapOn: "Loads"
+- tapOn: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+- scrollUntilVisible:
+    element:
+      text: "Open Delivery inspection for load BC-10482"
+    direction: DOWN
+- tapOn: "Open Delivery inspection for load BC-10482"
+- assertVisible: "Close inspection"
+- assertVisible: "DELIVERY EVIDENCE"
+- assertVisible: "photos step"
+- assertVisible: "0 items synced"
+- takeScreenshot: "phase-2-inspection-photos"
+- scrollUntilVisible:
+    element:
+      text: "Choose Odometer from Photos"
+    direction: DOWN
+- assertVisible: "Camera unavailable in iOS Simulator"
+- assertVisible: "Choose Odometer from Photos"
+- scrollUntilVisible:
+    element:
+      text: "damage step"
+    direction: UP
+- tapOn: "damage step"
+- assertVisible: "No damage marked"
+- tapOn: "Add Scratch damage"
+- assertVisible: "1 damage mark"
+- tapOn: "review step"
+- assertVisible: "Evidence before signature"
+- assertVisible: "Capture every required photo before signing."
+- assertVisible: "No photos captured"
+- tapOn: "sign step"
+- assertVisible: "LEGAL HANDOFF"
+- assertVisible: "Signer full name"
+- assertVisible: "Consignee signature drawing area"
+- waitForAnimationToEnd
+- takeScreenshot: "phase-2-inspection-sign"

@@ -1,0 +1,14 @@
+- Iron Law: the ScrollView-steals-the-responder root cause is derived from code (FieldScreen wraps a ScrollView; PanResponder lacks onPanResponderTerminationRequest:()=>false; setState per move). Confirm on the TestFlight build with one measurement: drag vertically inside the pad and watch the page scroll / the stroke cut.
+- Template rollout: submitPti refuses isActive:false templates and ensureActivePtiTemplate seeds only when nothing is active. The spec keeps v1 active for one release alongside v2 — owner/Codex to confirm the two-active-templates window (or a contentVersion column) before the migration is written.
+- Gate on a CLEAN prior report: spec chooses the federal minimum (no screen, one muted header line); Geotab certifies even a clean prior. Owner call whether to enable the 'always certify' org toggle by default.
+- Safe/Unsafe: spec drops the explicit binary tap and shows the verdict derived from severity (the server already derives it). Motive/Samsara ask the binary explicitly — confirm the owner is comfortable with severity-as-declaration.
+- Note required on every defect: client-enforced this release, server-enforced next release (queued old-client submissions could otherwise be blocked). Confirm the one-release window is acceptable.
+- Tiedown policy default: 4 per car (Cottrell/industry practice) vs the federal minimum of 2 (393.128) — org setting default?
+- Typed-name signature fallback: compliant under 390.32(c)(2) and WCAG-motivated, but the owner may want drawn-only for PTI (BOL signatures are the evidence case). Decide before building the fallback.
+- Does the carrier run any California intrastate work? 13 CCR 1215 would require a signed no-defect daily report (the spec generates a signed record on every submission anyway, so this is likely moot).
+- Trailer defects: the gate filters prior trailer defects by trailerId (396.13(c)); confirm the /pti/today equipment option carries the CURRENT trailer at gate time when drivers swap trailers mid-day.
+- Post-trip uses the same 19-item template in this spec (one list, pre and post). Confirm; the legal DVIR is the post-trip-with-defects case.
+- Photo capture: keep the 'Choose from Photos' gallery fallback (needed by the Simulator smoke recipe) or go camera-only like Fleetio meter photos? Spec keeps camera-first with gallery allowed.
+- zoneTimings storage: Json column on PtiInspection (spec) vs audit-log only — Codex/Opus adversarial lens on the migration.
+- eBOL inspection-screen migration to the new sign route (two roles) — same slice or the next one? Spec says next slice; both pads coexist meanwhile.
+- The 'Vector' row in the DVIR research is withvector.com (document capture) and documents nothing about its DVIR answer model; if Platform Science 'PS DVIR' or Vector Solutions was intended, that row should be redone — it did not influence this spec.

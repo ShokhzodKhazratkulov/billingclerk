@@ -1,0 +1,2 @@
+"Credit Date",Bank,"Payee Description","Amount Credited","Currency Type","Reference #","Voucher #","Carrier Reference #","Customer Reference #","System ID"
+2026-08-17,"BANK OF AMERICA XXXXXXX811",,875.00,USD,CL60555,,,,45458863

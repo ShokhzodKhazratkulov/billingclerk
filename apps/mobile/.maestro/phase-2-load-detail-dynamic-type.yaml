@@ -1,0 +1,33 @@
+appId: com.billingclerk.ios
+---
+- launchApp:
+    clearState: true
+- tapOn: "Loads"
+- scrollUntilVisible:
+    element:
+      text: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+    direction: DOWN
+- tapOn: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+- assertVisible: "BC-10482"
+- takeScreenshot: "phase-2-load-detail-dynamic-type-top"
+- scrollUntilVisible:
+    element:
+      text: "Navigate to Pickup"
+    direction: DOWN
+- assertVisible: "Navigate to Pickup"
+- scrollUntilVisible:
+    element:
+      text: "Open Delivery inspection for load BC-10482"
+    direction: DOWN
+- assertVisible: "Open Delivery inspection for load BC-10482"
+- scrollUntilVisible:
+    element:
+      text: "HANDOFF NOTES"
+    direction: DOWN
+- assertVisible: "HANDOFF NOTES"
+- scrollUntilVisible:
+    element:
+      text: "FINANCIALS"
+    direction: DOWN
+- assertVisible: "$900"
+- takeScreenshot: "phase-2-load-detail-dynamic-type-bottom"

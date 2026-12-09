@@ -1,0 +1,36 @@
+-- Condition attestation (owner ruling 2, 2026-08-15): a clean vehicle must be
+-- AFFIRMATIVELY reported, never inferred from silence.
+--
+-- Today a genuinely clean car and a car the driver never looked at produce
+-- BYTE-IDENTICAL records: no damage rows, no comment, and a document that reads
+-- "No condition exceptions recorded." Two real Ship.Cars bills of lading in this
+-- project's evidence show the same hole in the reference implementation.
+--
+-- Both columns are nullable and additive. Every existing row keeps its meaning:
+-- NULL means no condition review was ever recorded, which is the truth about
+-- every inspection signed before this migration. NULL is NEVER backfilled --
+-- inventing an attestation would fabricate the exact legal record this work
+-- exists to prevent.
+--
+-- Per phase, on the SAME row, matching the existing per-phase-scalar layout.
+-- One LoadInspection spans both Pickup and Delivery, so a single shared column
+-- would let a clean pickup speak for a delivery nobody looked at.
+--
+-- On LoadInspection rather than a new table: it already carries RLS and the
+-- tenant_isolation policy, so no new tenant surface exists and
+-- src/lib/rls-coverage.test.ts needs nothing. A new orgId-bearing table would
+-- need FORCE ROW LEVEL SECURITY plus its own policy for zero capability gain.
+--
+-- BINDING NOTE: on a vehicle-bound row the printed identity comes from
+-- Vehicle.rawVin (inspection-read.ts) and hasProtectedEvidence supersedes
+-- rather than mutates. On a LEGACY load-level row (vehicleId NULL) the printed
+-- VIN falls through to Load.vin, which p6/vehicle-writer.ts rewrites
+-- unconditionally -- so a later VIN correction reprints under this attestation.
+-- Pre-existing; the VIN snapshot is tracked separately (see the brief's
+-- DEFERRED section) and is not created by this migration.
+ALTER TABLE "LoadInspection" ADD COLUMN "pickupConditionNoDamageAt"   TIMESTAMP(3);
+ALTER TABLE "LoadInspection" ADD COLUMN "deliveryConditionNoDamageAt" TIMESTAMP(3);
+
+-- No GRANT statement: ALTER DEFAULT PRIVILEGES already covers rls_app, and an
+-- explicit grant breaks `prisma migrate dev`'s shadow database, which has no
+-- such role (20260707041323_add_driver_tma records the same finding).

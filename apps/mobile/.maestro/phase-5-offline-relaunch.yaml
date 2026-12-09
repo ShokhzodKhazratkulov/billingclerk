@@ -1,0 +1,32 @@
+appId: com.billingclerk.ios
+---
+- stopApp
+- launchApp
+- waitForAnimationToEnd
+
+- tapOn: "More"
+- waitForAnimationToEnd
+- tapOn: "More"
+- scrollUntilVisible:
+    element:
+      text: "Driver"
+    direction: DOWN
+- tapOn: "Driver"
+- waitForAnimationToEnd
+
+- tapOn: "Loads"
+- waitForAnimationToEnd
+- tapOn: "Loads"
+- scrollUntilVisible:
+    element:
+      text: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+    direction: DOWN
+- tapOn: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Saved safely on this iPhone"
+    direction: DOWN
+- assertVisible: "13 pending commands · retained through relaunch"
+- assertVisible: "Saved safely on this iPhone"
+- takeScreenshot: "phase-5-offline-relaunch"

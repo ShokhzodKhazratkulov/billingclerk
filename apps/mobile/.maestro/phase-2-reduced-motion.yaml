@@ -1,0 +1,33 @@
+appId: com.billingclerk.ios
+---
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd
+- assertVisible: "Morning, Avery"
+- tapOn: "Loads"
+- waitForAnimationToEnd
+- assertVisible: "Search loads"
+- tapOn: "More"
+- waitForAnimationToEnd
+- assertVisible: "Preview roles"
+- tapOn: "Driver"
+- waitForAnimationToEnd
+- assertVisible: "Marcus Reed"
+- tapOn: "Today"
+- waitForAnimationToEnd
+- assertVisible: "Morning, Marcus"
+- tapOn: "Loads"
+- waitForAnimationToEnd
+- tapOn: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+- waitForAnimationToEnd
+- assertVisible: "Status In Transit"
+- scrollUntilVisible:
+    element:
+      text: "Open Delivery inspection for load BC-10482"
+    direction: DOWN
+- tapOn: "Open Delivery inspection for load BC-10482"
+- waitForAnimationToEnd
+- assertVisible: "Close inspection"
+- tapOn: "Close inspection"
+- waitForAnimationToEnd
+- assertVisible: "BC-10482"

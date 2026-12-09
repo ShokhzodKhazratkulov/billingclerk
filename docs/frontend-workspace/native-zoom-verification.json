@@ -1,0 +1,119 @@
+{
+  "record": "Restored summary of the completed production probe. Values were captured in its stdout and report.json before a later optional rerun overwrote that file. The optional rerun coincided with the root agent restarting the server; its partial report is kept separately.",
+  "base": "http://localhost:3008",
+  "method": "Native chrome.tabs.setZoom(tabId, 2), automatic mode per-tab; no CSS zoom or page-scale emulation",
+  "before": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "outerWidth": 1366,
+    "outerHeight": 768,
+    "devicePixelRatio": 1,
+    "visualScale": 1,
+    "documentWidth": 1366,
+    "bodyWidth": 1366,
+    "bodyZoom": "1"
+  },
+  "nativeZoom": {
+    "zoom": 2,
+    "settings": {
+      "defaultZoomFactor": 1,
+      "mode": "automatic",
+      "scope": "per-tab"
+    }
+  },
+  "after": {
+    "innerWidth": 683,
+    "innerHeight": 384,
+    "outerWidth": 1366,
+    "outerHeight": 768,
+    "devicePixelRatio": 2,
+    "visualScale": 1,
+    "documentWidth": 683,
+    "bodyWidth": 683,
+    "bodyZoom": "1"
+  },
+  "screens": [
+    {
+      "route": "dispatch",
+      "zoom": 2,
+      "innerWidth": 683,
+      "innerHeight": 384,
+      "outerWidth": 1366,
+      "outerHeight": 768,
+      "devicePixelRatio": 2,
+      "visualScale": 1,
+      "documentWidth": 683,
+      "bodyWidth": 683,
+      "bodyZoom": "1",
+      "screenshot": "/private/tmp/haulspan-native-zoom-evidence/production/dispatch-native-200-percent.png"
+    },
+    {
+      "route": "billing",
+      "zoom": 2,
+      "innerWidth": 683,
+      "innerHeight": 384,
+      "outerWidth": 1366,
+      "outerHeight": 768,
+      "devicePixelRatio": 2,
+      "visualScale": 1,
+      "documentWidth": 683,
+      "bodyWidth": 683,
+      "bodyZoom": "1",
+      "screenshot": "/private/tmp/haulspan-native-zoom-evidence/production/billing-native-200-percent.png"
+    },
+    {
+      "route": "inbox",
+      "zoom": 2,
+      "innerWidth": 683,
+      "innerHeight": 384,
+      "outerWidth": 1366,
+      "outerHeight": 768,
+      "devicePixelRatio": 2,
+      "visualScale": 1,
+      "documentWidth": 683,
+      "bodyWidth": 683,
+      "bodyZoom": "1",
+      "screenshot": "/private/tmp/haulspan-native-zoom-evidence/production/inbox-native-200-percent.png"
+    }
+  ],
+  "inspector": {
+    "keyboardOpen": true,
+    "dialogBox": {
+      "x": 54.640625,
+      "y": 0,
+      "width": 628.359375,
+      "height": 384
+    },
+    "innerWidth": 683,
+    "innerHeight": 384,
+    "outerWidth": 1366,
+    "outerHeight": 768,
+    "devicePixelRatio": 2,
+    "visualScale": 1,
+    "documentWidth": 683,
+    "bodyWidth": 683,
+    "bodyZoom": "1",
+    "escapeCloses": true,
+    "focusReturns": true
+  },
+  "newLoad": {
+    "cancelRetainsDraft": true,
+    "dialogBox": {
+      "x": 32,
+      "y": 0,
+      "width": 651,
+      "height": 384
+    },
+    "innerWidth": 683,
+    "innerHeight": 384,
+    "outerWidth": 1366,
+    "outerHeight": 768,
+    "devicePixelRatio": 2,
+    "visualScale": 1,
+    "documentWidth": 683,
+    "bodyWidth": 683,
+    "bodyZoom": "1",
+    "discardCloses": true
+  },
+  "profileHandling": "Fresh temporary Chromium profiles only; all browser contexts closed. Regular user profile untouched."
+}

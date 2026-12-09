@@ -1,0 +1,12 @@
+appId: com.billingclerk.ios
+---
+# Run after opening billingclerk://loads/load-001 from a terminated app.
+# iOS shows this confirmation the first time simctl opens the custom scheme.
+- tapOn:
+    text: "Open"
+    optional: true
+- assertVisible: "BC-10482"
+- assertVisible: "Back to Loads"
+- assertVisible: "Navigate to Pickup"
+- tapOn: "Back to Loads"
+- assertVisible: "Search loads"

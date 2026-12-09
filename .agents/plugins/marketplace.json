@@ -1,0 +1,20 @@
+{
+  "name": "haulspan-local",
+  "interface": {
+    "displayName": "Haulspan"
+  },
+  "plugins": [
+    {
+      "name": "haulspan",
+      "source": {
+        "source": "local",
+        "path": "./plugins/haulspan"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Business"
+    }
+  ]
+}

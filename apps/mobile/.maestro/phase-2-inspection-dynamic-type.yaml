@@ -1,0 +1,37 @@
+appId: com.billingclerk.ios
+---
+- launchApp:
+    clearState: true
+- tapOn: "Loads"
+- scrollUntilVisible:
+    element:
+      text: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+    direction: DOWN
+- tapOn: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+- scrollUntilVisible:
+    element:
+      text: "Open Delivery inspection for load BC-10482"
+    direction: DOWN
+- tapOn: "Open Delivery inspection for load BC-10482"
+- assertVisible: "Close inspection"
+- assertVisible: "DELIVERY EVIDENCE"
+- assertVisible: "photos step"
+- takeScreenshot: "phase-2-inspection-dynamic-type-top"
+- scrollUntilVisible:
+    element:
+      text: "Choose Front from Photos"
+    direction: DOWN
+- assertVisible: "Camera unavailable in iOS Simulator"
+- assertVisible: "Choose Front from Photos"
+- scrollUntilVisible:
+    element:
+      text: "Odometer reading"
+    direction: DOWN
+- assertVisible: "Odometer reading"
+- scrollUntilVisible:
+    element:
+      text: "Continue to damage"
+    direction: DOWN
+- assertVisible: "Continue to damage"
+- waitForAnimationToEnd
+- takeScreenshot: "phase-2-inspection-dynamic-type-bottom"

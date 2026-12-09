@@ -1,0 +1,22 @@
+Subject: Payment Notification 00008958/249
+[https://3651230.app.netsuite.com/core/media/media.nl?id=75257&c=3651230&h=zSGqGqSw9_PBEFGgJTJ_ZTkGeiKbSmM_J2e1QWpui-HVlkJm]
+JOHN_DOE_1
+
+
+
+Paid To Remittance Note AMOUNT JKX LOGISTICS LLC
+100 Redacted ST 00000 APT 15
+Redacted ST 00000 Your electronic payment has been created for the orders
+below. $582.00
+
+
+Reference Number Payment Date Currency 00008958/249 6/18/2026 USD
+
+
+Description Order ID Load ID Due Date Amount Due Payment Amount 17402165
+6/18/2026 $291.00 $291.00 17402165 6/18/2026 $291.00 $291.00   Amount $582.00
+
+
+
+For inquiries, please call or email redacted-1@example.com
+[redacted-1@example.com]

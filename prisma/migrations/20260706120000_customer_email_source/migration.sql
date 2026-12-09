@@ -1,0 +1,20 @@
+-- Phase 1a delivery gap: Customer.emailSource — provenance of the primary email.
+-- null or "manual" = human-entered (trusted for invoice auto-send); "parsed" =
+-- OCR-seeded off a rate-con, unverified — the auto-send gate skips it until an
+-- owner confirms it in the Contact Book (retyping the address stamps "manual").
+--
+-- No backfill — a DELIBERATE call, not an oversight: existing emails are NOT all
+-- hand-typed (the Ship.Cars importer, commit 20690c0, machine-wrote ~138 broker
+-- emails from the owner's own billing spreadsheet into prod org_default). Those
+-- addresses are org-owned data the AR dunning cron has ALREADY been emailing in
+-- prod, so NULL=trusted matches established outbound behavior. The gate exists
+-- to block ADVERSARY-seeded addresses (hostile rate-cons via OCR), which can
+-- only ever arrive stamped "parsed" from resolveCustomerId. If the owner later
+-- wants the imported set re-verified, a one-off UPDATE to "parsed" flips them
+-- behind the gate — data decision, not schema.
+--
+-- NO RLS block: Customer already carries the tenant_isolation policy from the
+-- baseline — adding a nullable column changes no policy and creates no coverage
+-- gap.
+-- AlterTable
+ALTER TABLE "Customer" ADD COLUMN     "emailSource" TEXT;

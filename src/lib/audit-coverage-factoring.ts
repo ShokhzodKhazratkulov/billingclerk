@@ -1,0 +1,48 @@
+/** Audit-manifest slice for ACC-5 factor master and invoice assignment writes. */
+export const FACTORING_AUDIT_COVERAGE = [
+  {
+    route: "POST /api/factors",
+    routeFile: "src/app/api/factors/route.ts",
+    method: "POST",
+    routeBridge: "createFactor",
+    auditOwnerFile: "src/lib/factoring/factors.ts",
+    action: "factor.create",
+    writer: "logActionCritical",
+  },
+  ...(["factor.update", "factor.archive", "factor.restore"] as const).map((action) => ({
+    route: `PATCH /api/factors (${action.slice("factor.".length)})`,
+    routeFile: "src/app/api/factors/route.ts",
+    method: "PATCH",
+    routeBridge: "updateFactor",
+    auditOwnerFile: "src/lib/factoring/factors.ts",
+    action,
+    writer: "logActionCritical",
+  } as const)),
+  {
+    route: "POST /api/factors/assign",
+    routeFile: "src/app/api/factors/assign/route.ts",
+    method: "POST",
+    routeBridge: "assignFactor",
+    auditOwnerFile: "src/lib/factoring/assign.ts",
+    action: "invoice.factor.assign",
+    writer: "logActionCritical",
+  },
+  {
+    route: "POST /api/factors/release",
+    routeFile: "src/app/api/factors/release/route.ts",
+    method: "POST",
+    routeBridge: "releaseFactor",
+    auditOwnerFile: "src/lib/factoring/assign.ts",
+    action: "invoice.factor.release",
+    writer: "logActionCritical",
+  },
+  {
+    route: "POST /api/factors/[id]/stamp",
+    routeFile: "src/app/api/factors/[id]/stamp/route.ts",
+    method: "POST",
+    routeBridge: "setFactorStamp",
+    auditOwnerFile: "src/lib/factoring/stamp-write.ts",
+    action: "factor.noa_stamp.replace",
+    writer: "logActionCritical",
+  },
+] as const;

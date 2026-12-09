@@ -1,0 +1,21 @@
+appId: com.billingclerk.ios
+---
+- launchApp:
+    clearState: true
+- tapOn: "Loads"
+- scrollUntilVisible:
+    element:
+      text: "Search loads"
+    direction: DOWN
+- assertVisible: "Search loads"
+- scrollUntilVisible:
+    element:
+      text: "Filter Active"
+    direction: DOWN
+- assertVisible: "Filter Active"
+- scrollUntilVisible:
+    element:
+      text: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+    direction: DOWN
+- assertVisible: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+- takeScreenshot: "phase-2-loads-dynamic-type"

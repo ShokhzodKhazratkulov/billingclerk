@@ -1,0 +1,7 @@
+appId: com.billingclerk.ios
+---
+# Run after phase-5-storage-write-failure.yaml and an explicit simctl foreground.
+- assertVisible: "Phase 5 QA: simulated durable storage write failure."
+- assertNotVisible: "Saved safely on this device. Sync whenever signal is available."
+- assertNotVisible: "Open Settings"
+- takeScreenshot: "phase-5-storage-write-failure"

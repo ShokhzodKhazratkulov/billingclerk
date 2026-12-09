@@ -1,0 +1,1319 @@
+/* antd migration plan §3 — cascade layer order, declared before ANY
+   `@import`. Must byte-match the inline <style> in src/app/layout.tsx's
+   <head> (the first-in-document copy that actually wins the race against
+   the antd registry's own style injection); this copy keeps Tailwind's own
+   build (which also participates in the `theme`/`base`/`utilities` layers
+   below) agreeing with that order. See layout.tsx for the full rationale. */
+@layer theme, base, antd, components, utilities;
+
+@import "tailwindcss";
+@import "./generated-brand-tokens.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Haulspan aliases keep Tailwind and the remaining app-owned primitives on
+     the same generated semantic contract as Ant Design. The generated source
+     is design-tokens/haulspan.tokens.json; these aliases contain no second
+     independently-authored brand values. */
+  /* Canvas is the operational ground; White is the raised surface. */
+  --background: var(--haulspan-semantic-color-surface-canvas);
+  --foreground: var(--haulspan-semantic-color-text-primary);
+  --card: var(--haulspan-semantic-color-surface-raised);
+  --card-foreground: var(--haulspan-semantic-color-text-primary);
+  /* Workspaces are raised once from the canvas; their headers/selection use
+     independent semantic fills so boards, tables, and inboxes never collapse
+     into the page background. */
+  --surface-sunken: var(--haulspan-semantic-color-surface-sunken);
+  --surface-header: var(--haulspan-semantic-color-surface-header);
+  --surface-selected: var(--haulspan-semantic-color-surface-selected);
+  /* Popovers/menus are elevated overlay surfaces (shadow-overlay), same as
+     dialogs — they float above content, not part of the page canvas, so they
+     stay pure white like --card rather than inheriting the --background tint. */
+  --popover: var(--haulspan-semantic-color-surface-raised);
+  --popover-foreground: var(--haulspan-semantic-color-text-primary);
+  --primary: var(--haulspan-semantic-color-action-primary);
+  --primary-foreground: var(--haulspan-semantic-color-text-on-action);
+  --primary-hover: var(--haulspan-semantic-color-action-primary-hover);
+  /* Secondary and muted surfaces stay in the locked neutral Canvas family. */
+  --secondary: var(--haulspan-foundation-color-canvas);
+  --secondary-foreground: var(--haulspan-semantic-color-text-primary);
+  --muted: var(--haulspan-foundation-color-canvas);
+  /* Ink Muted secondary text keeps AA on Canvas and White. */
+  --muted-foreground: var(--haulspan-semantic-color-text-secondary);
+  --accent: var(--haulspan-semantic-color-feedback-info-container);
+  --accent-foreground: var(--haulspan-semantic-color-text-primary);
+  /* Feedback colors remain independent of the Haulspan brand action color. */
+  --destructive: var(--haulspan-semantic-color-feedback-danger-base);
+  /* White on the locked light danger base clears text AA. */
+  --destructive-foreground: var(--haulspan-foundation-color-white);
+  /* Line is decorative. Meaningful control boundaries use semantic Strong,
+     mapped to Ink Muted in light mode; do not use Line/Line Strong alone for
+     a required WCAG 1.4.11 boundary. */
+  --border: var(--haulspan-semantic-color-border-subtle);
+  --border-strong: var(--haulspan-semantic-color-border-strong);
+  --input: var(--haulspan-semantic-color-border-strong);
+  /* Action Blue focus clears 3:1 on both Canvas and White. */
+  --ring: var(--haulspan-semantic-color-focus);
+  --chart-1: oklch(0.546 0.215 262.9);
+  --chart-2: oklch(0.696 0.17 162.5);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.4);
+  /* Extended categorical stops (dispatch UX pass): per-driver color identity
+     (src/lib/driver-colors.ts) needs more separation than 5 hues give across a
+     ~10-driver roster (birthday-paradox collision risk), so chart-6..8 bisect
+     the 5-hue ramp's three widest gaps — same L/C style as chart-1..5, IN-SYSTEM. */
+  --chart-6: oklch(0.71 0.16 115);
+  --chart-7: oklch(0.63 0.14 200);
+  --chart-8: oklch(0.62 0.23 330);
+  /* Feedback pairs are locked separately from brand color and pass AA on
+     their matching containers; labels/icons still carry the status meaning. */
+  --success: var(--haulspan-semantic-color-feedback-success-base);
+  --success-bg: var(--haulspan-semantic-color-feedback-success-container);
+  --success-fill: var(--success);
+  --warning: var(--haulspan-semantic-color-feedback-warning-base);
+  --warning-bg: var(--haulspan-semantic-color-feedback-warning-container);
+  --warning-fill: var(--warning);
+  --danger: var(--haulspan-semantic-color-feedback-danger-base);
+  --danger-bg: var(--haulspan-semantic-color-feedback-danger-container);
+  --danger-fill: var(--destructive);
+  --info: var(--haulspan-semantic-color-feedback-info-base);
+  --info-bg: var(--haulspan-semantic-color-feedback-info-container);
+  --info-fill: var(--info);
+  /* Money: one meaning, one token — replaces emerald-600/-400/rose-400/destructive
+     scattered for +/- amounts. */
+  --money-pos: var(--success);
+  --money-neg: var(--danger);
+  /* Pinned to px with the spacing decouple (2026-08-25): at the 106.25% root,
+     0.625rem computed 10.625px while antd radii are integers (control 8,
+     panel 12). Radius is geometry, not type — it stays off the rem scale. */
+  --radius: 10px;
+  /* The Kinetic Capacity navigation chassis is Midnight in both modes. */
+  --sidebar: var(--haulspan-component-color-navigation-chassis);
+  --sidebar-foreground: var(--haulspan-component-color-navigation-text);
+  --sidebar-primary: var(--haulspan-foundation-color-dark-action-blue);
+  --sidebar-primary-foreground: var(--haulspan-foundation-color-midnight);
+  --sidebar-accent: var(--haulspan-component-color-navigation-raised);
+  --sidebar-accent-foreground: var(--haulspan-component-color-navigation-text);
+  --sidebar-border: var(--haulspan-component-color-navigation-border);
+  --sidebar-ring: var(--haulspan-foundation-color-dark-action-blue);
+
+  /* Desktop geometry follows a 4px operating grid. Keep synchronized with
+     src/theme/geometry.ts (guarded by geometry.test.ts). */
+  --control-height-compact: 32px;
+  --control-height-standard: 40px;
+  --control-height-large: 44px;
+  --icon-size-compact: 16px;
+  --icon-size-standard: 20px;
+  --icon-size-prominent: 24px;
+  --shell-topbar-content-height: 56px;
+  --shell-topbar-height: calc(
+    var(--shell-topbar-content-height) + env(safe-area-inset-top, 0px) + 1px
+  );
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --font-sans: var(--font-geist-sans), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-heading: var(--font-geist-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-8: var(--chart-8);
+  --color-chart-7: var(--chart-7);
+  --color-chart-6: var(--chart-6);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  /* Semantic role utilities (P10): text-success / bg-success-bg / etc. */
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-success-fill: var(--success-fill);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-fill: var(--warning-fill);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-fill: var(--danger-fill);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-money-pos: var(--money-pos);
+  --color-money-neg: var(--money-neg);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-header: var(--surface-header);
+  --color-surface-selected: var(--surface-selected);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* TYPE SCALE — two dense steps below Tailwind's text-xs (0.75rem), naming
+     the app's micro sizes (labels, chips, uppercase eyebrows). READABILITY
+     BUMP (owner feedback 2026-07-06): floors raised one px each (10→11,
+     11→12) — 56 call sites inherit without markup changes.
+     RAW-ARBITRARY DEBT (recounted 2026-08-25; the previous "13 remaining"
+     figure was stale — the tree actually carried 61): the Trip-surface 10px
+     cluster and the two 9px settings pills moved onto these tokens, leaving
+     52 raw text-[10px]/text-[11px] occurrences across 13 files
+     (`grep -rno 'text-\[1[01]px\]' src --include='*.tsx' --include='*.ts'`;
+     a plain `grep -rn ... src` reports 53 because this comment matches
+     itself). Of those, ~32 sit in the print/PDF documents
+     (invoice/statement/inspection + the Trip report print sheet), whose
+     typography is a separate contract and is NOT in scope for the token
+     sweep; ~20 are on-screen sites (inbox, settlement dialog, QBO cards,
+     reports) still awaiting it. */
+  --text-2xs: 0.75rem;                /* 12px (was 11px) */
+  --text-2xs--line-height: 1.0625rem; /* 17px */
+  --text-3xs: 0.6875rem;              /* 11px (was 10px) */
+  --text-3xs--line-height: 1rem;      /* 16px */
+
+  /* ELEVATION RAMP — named aliases for the shadows the app already renders, so
+     Phase 2 surfaces reference intent (surface/raised/overlay/modal) instead of
+     Tailwind's numeric scale. Values are Tailwind v4's defaults, byte-identical
+     to today's shadow-xs / shadow-sm / shadow-lg / shadow-2xl — additive, no
+     visual delta. */
+  --shadow-surface: 0 1px 2px 0 rgb(0 0 0 / 0.05);                              /* = shadow-xs (cards/inputs at rest) */
+  --shadow-raised: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); /* = shadow-sm (lifted cards) */
+  --shadow-overlay: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); /* = shadow-lg (menus/popovers) */
+  --shadow-modal: 0 25px 50px -12px rgb(0 0 0 / 0.25);                          /* = shadow-2xl (drawers/dialogs) */
+
+  /* The Ant Card token consumes this deliberate two-layer elevation. It lifts
+     raised panels from the canvas without reusing a control border or adding
+     the retired white-outline treatment to actions. */
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1), 0 4px 10px -4px rgb(15 23 42 / 0.08);
+}
+
+/* Non-inline @theme: these tokens are consumed as raw CSS variables
+   (var(--duration-base), var(--spacing-gutter), duration-[var(--duration-fast)])
+   by Phase 2/6, so they MUST be emitted to :root — an `inline` @theme would
+   inline+drop them. Spacing keys also generate named utilities (p-card,
+   gap-section, …) for direct class use later. All values reproduce today's
+   dominant classes exactly, so consumers change markup without visual delta. */
+@theme {
+  /* MOTION — durations + the app's actual easing curve. Today's transitions use
+     duration-100 / duration-200 and ease-out (cubic-bezier(0,0,0.2,1)). fast/base
+     reproduce those exactly; slow is the next step for future long slides. The
+     drawer SPRING lives in src/lib/motion.ts (JS transition), not here. */
+  --duration-fast: 100ms;   /* = duration-100 (hover/press feedback) */
+  --duration-base: 200ms;   /* = duration-200 (default UI transition) */
+  --duration-slow: 300ms;   /* longer reveals/collapses (Phase 2 consumers) */
+  --ease-out-quad: cubic-bezier(0, 0, 0.2, 1); /* = Tailwind's ease-out, the app's curve */
+
+  /* SPACING BASE — the ONE multiplier every Tailwind v4 spacing utility is
+     built from. MEASURED against the installed tailwindcss 4.2.2 compiler:
+     `p-6`/`px-4`/`gap-6`/`h-10`/`w-4`/`size-4`/`m-2`/`space-y-4`/`min-h-11`/
+     `inset-0`/`translate-y-2`/`indent-8`/`scroll-mt-4` all emit
+     `calc(var(--spacing) * N)`, and this declaration replaces the stock
+     `--spacing: 0.25rem` (node_modules/tailwindcss/theme.css:325) at :root.
+     Type does NOT read it — `text-*` resolves `var(--text-*)` and `max-w-md`
+     resolves `var(--container-*)`, both still rem.
+
+     WHY px, not the stock rem: `html { font-size: 106.25% }` (the deliberate
+     17px readability root, owner feedback 2026-07-06, still intact below) makes
+     every rem-derived spacing utility land on a 4.25px multiple — `px-4` = 17px,
+     `p-6` = 25.5px, `p-8` = 34px. Ant Design's own geometry is authored in raw
+     px (src/theme/tokens.ts: Card `bodyPadding: 24`, Table `cellPaddingInline:
+     16`, Button `paddingInline: 16`; src/theme/geometry.ts is entirely px), so
+     Tailwind and Ant disagreed by 1.5px on every `p-6`-class surface and
+     nothing in the app landed on the 4px operating grid that
+     `.haulspan-icon`, the control ladder, and `geometry.test.ts` all assume.
+     Pinning the base to 4px makes GEOMETRY integral and Ant-aligned while
+     leaving TYPE on the 17px scale. Guarded by geometry.test.ts. */
+  --spacing: 4px;
+
+  /* LINE HEIGHT — `leading-<number>` is the one TYPE property Tailwind v4
+     derives from `--spacing` (measured: `leading-5` emits
+     `line-height: calc(var(--spacing) * 5)`), so the px pin above would have
+     silently tightened line-height at 125 call sites (leading-5 21.25px→20px,
+     leading-6 25.5px→24px). Line height is type, not geometry, and must keep
+     scaling with the 17px root. A `--leading-<n>` theme key takes priority over
+     the bare spacing multiplier (measured: `leading-5` then emits
+     `line-height: var(--leading-5)`), so these reproduce the PRE-CHANGE rem
+     values exactly — zero type delta. Covers the contiguous 3–10 band the app
+     uses (leading-3/4/5/6/10 today); above 10 a numeric leading is block
+     geometry, not text rhythm, and may follow the grid. */
+  --leading-3: 0.75rem;   /* 12.75px — unchanged */
+  --leading-4: 1rem;      /* 17px    — unchanged */
+  --leading-5: 1.25rem;   /* 21.25px — unchanged */
+  --leading-6: 1.5rem;    /* 25.5px  — unchanged */
+  --leading-7: 1.75rem;   /* 29.75px — unchanged */
+  --leading-8: 2rem;      /* 34px    — unchanged */
+  --leading-9: 2.25rem;   /* 38.25px — unchanged */
+  --leading-10: 2.5rem;   /* 42.5px  — unchanged */
+
+  /* SPACING / LAYOUT ROLES — page chrome measured from app-shell + dashboard/
+     reports pages (px-8 gutter, py-10 vertical, gap-6 sections, p-6 cards,
+     1600px shell). Named so Phase 6 responsive work consumes one source instead
+     of re-picking magic numbers. These are layout-ROLE tokens, so they are
+     pinned in px on the same integer grid as `--spacing` above; each still
+     equals its named utility (`--spacing-card` = `p-6` = 6 × 4px = 24px), and
+     `--spacing-card` now matches Ant's `Card.bodyPadding: 24` exactly instead of
+     overshooting it by 1.5px. Old computed → new: gutter 34→32, page-y 42.5→40,
+     section 25.5→24, card 25.5→24. */
+  --spacing-gutter: 24px;        /* Operational page gutter; narrows responsively. */
+  --spacing-page-y: 16px;        /* Compact vertical page padding. */
+  --spacing-section: 24px;       /* = gap-6 gap between page sections */
+  --spacing-card: 24px;          /* = p-6   default card padding */
+  --spacing-content-max: 1600px; /* = max-w-[1600px] app content width */
+}
+
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11", "liga" 1, "calt" 1;
+  /* Safe-area horizontal + bottom insets pair with the layout's
+     viewportFit:cover (Phase 6). On a notched phone in landscape the rounded
+     corners + home indicator would otherwise clip edge content; these push the
+     whole app in by the inset (zero on non-notched devices, where env() = 0).
+     The top inset is handled on the sticky header, which sits above this. */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Numeric utility (P10): tabular lining figures, right-aligned, so money + dates
+   share one numeric grid and don't jitter column-to-column. Apply to every
+   formatUSD()/date/amount cell. */
+@layer utilities {
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    text-align: right;
+  }
+  /* A money total/headline: consistent size + tabular figures. */
+  .money-display {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    font-weight: 600;
+    line-height: 1;
+  }
+  /* text-success/-warning/-danger removed: @theme maps --color-success/-warning/
+     -danger, so Tailwind emits IDENTICAL utilities (verified byte-for-byte via
+     tailwindcss CLI: `.text-success{color:var(--success)}` etc., matching light
+     AND dark since both reference the same --* vars). The hand-written copies
+     were pure duplicates. Money utilities are KEPT: --color-money-pos/-neg are
+     also mapped, but P10 pins these names as the money contract — the explicit
+     hand-written form documents intent and guards the token if the @theme map
+     ever changes. Both forms are identical today, so no visual delta either way. */
+  .text-money-pos { color: var(--money-pos); }
+  .text-money-neg { color: var(--money-neg); }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 20px;
+}
+
+/* Persistent affordance for mouse users on app-owned scroll regions. Firefox
+   consumes scrollbar-width/color; Chromium/Safari consume the WebKit rules.
+   Theme variables keep the thumb legible in both light and dark modes. */
+.scrollbar-visible {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.scrollbar-visible::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollbar-visible::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-visible::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 999px;
+}
+
+.scrollbar-visible::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary);
+}
+
+/* An active left click-hold pan (use-drag-scroll): grabbing cursor everywhere
+   under the pointer and no text selection while the board is being dragged. */
+[data-panning="true"],
+[data-panning="true"] * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+.dark {
+ /* Midnight canvas and Midnight Raised elevation come from the dark mode map. */
+ --background: var(--haulspan-semantic-color-surface-canvas);
+ --foreground: var(--haulspan-semantic-color-text-primary);
+ --card: var(--haulspan-semantic-color-surface-raised);
+ --card-foreground: var(--haulspan-semantic-color-text-primary);
+ --popover: var(--haulspan-semantic-color-surface-raised);
+ --popover-foreground: var(--haulspan-semantic-color-text-primary);
+ --primary: var(--haulspan-semantic-color-action-primary);
+ --primary-foreground: var(--haulspan-semantic-color-text-on-action);
+ --secondary: var(--haulspan-component-color-navigation-raised);
+ --secondary-foreground: var(--haulspan-semantic-color-text-primary);
+ --muted: var(--haulspan-component-color-navigation-raised);
+ /* Line Strong is the dark secondary text role and retains wide AA margin. */
+ --muted-foreground: var(--haulspan-semantic-color-text-secondary);
+ --accent: var(--haulspan-semantic-color-feedback-info-container);
+ --accent-foreground: var(--haulspan-semantic-color-text-primary);
+ --destructive: var(--haulspan-semantic-color-feedback-danger-base);
+ /* Midnight on the locked dark danger base measures 7.07:1. */
+ --destructive-foreground: var(--haulspan-foundation-color-midnight);
+ /* Dark Line is a decorative dark divider; controls use Line Strong. */
+ --border: var(--haulspan-semantic-color-border-subtle);
+ --border-strong: var(--haulspan-semantic-color-border-strong);
+ --input: var(--haulspan-semantic-color-border-strong);
+ --ring: var(--haulspan-semantic-color-focus);
+ /* P10 fix: dark mode previously flattened chart-1..5 to grayscale, destroying
+    categorical separation. Use lighter/more-saturated variants of the SAME 5 hues. */
+ --chart-1: oklch(0.62 0.19 262);
+ --chart-2: oklch(0.7 0.15 162);
+ --chart-3: oklch(0.8 0.16 75);
+ --chart-4: oklch(0.68 0.22 304);
+ --chart-5: oklch(0.68 0.2 16);
+ /* Extended categorical stops, dark — lighter/more-saturated siblings of the
+    same three hues added above light chart-6..8 (same reasoning: driver-colors
+    needs 8 separable hues for a ~10-driver roster). */
+ --chart-6: oklch(0.75 0.15 115);
+ --chart-7: oklch(0.72 0.13 200);
+ --chart-8: oklch(0.7 0.2 330);
+ /* Dark feedback pairs remain independent from Action Blue brand actions. */
+ --success: var(--haulspan-semantic-color-feedback-success-base);
+ --success-bg: var(--haulspan-semantic-color-feedback-success-container);
+ --success-fill: var(--success);
+ --warning: var(--haulspan-semantic-color-feedback-warning-base);
+ --warning-bg: var(--haulspan-semantic-color-feedback-warning-container);
+ --warning-fill: var(--warning);
+ --danger: var(--haulspan-semantic-color-feedback-danger-base);
+ --danger-bg: var(--haulspan-semantic-color-feedback-danger-container);
+ --danger-fill: var(--danger);
+ --info: var(--haulspan-semantic-color-feedback-info-base);
+ --info-bg: var(--haulspan-semantic-color-feedback-info-container);
+ --info-fill: var(--info);
+ --money-pos: var(--success);
+ --money-neg: var(--danger);
+ /* Navigation remains the same Midnight chassis across modes. */
+ --sidebar: var(--haulspan-component-color-navigation-chassis);
+ --sidebar-foreground: var(--haulspan-component-color-navigation-text);
+ --sidebar-primary: var(--haulspan-foundation-color-dark-action-blue);
+ --sidebar-primary-foreground: var(--haulspan-foundation-color-midnight);
+ --sidebar-accent: var(--haulspan-component-color-navigation-raised);
+ --sidebar-accent-foreground: var(--haulspan-component-color-navigation-text);
+ --sidebar-border: var(--haulspan-component-color-navigation-border);
+ --sidebar-ring: var(--haulspan-foundation-color-dark-action-blue);
+}
+
+@layer base {
+  * {
+    /* Keep the generated focus color at full strength; opacity would erode its
+       measured non-text contrast (C-23). */
+    @apply border-border outline-ring;
+ }
+  body {
+    @apply bg-background text-foreground;
+ }
+  html {
+    @apply font-sans;
+    /* READABILITY BUMP (owner feedback 2026-07-06): 16px→17px root. Tailwind's
+       TYPE scale is rem-based, so text scales ~6% like a browser-zoom notch —
+       text-sm data cells land at ~14.9px, text-xs meta at ~12.75px. Tune here
+       (103–106.25%) if any screen feels oversized; never per-component.
+       SPACING NO LONGER RIDES THIS. `--spacing` is pinned to 4px in the @theme
+       block above, so geometry is integral and Ant-aligned regardless of the
+       root; changing this value moves type ONLY, which is the point. */
+    font-size: 106.25%;
+ }
+}
+
+/* antd migration plan §3: antd's <App> component renders a wrapping
+   `.ant-app` element that re-anchors font-size/color/line-height/
+   font-family to antd's own alias tokens by default — since it wraps the
+   ENTIRE app tree (providers.tsx), an un-neutralized `.ant-app` would
+   silently override this file's own `html`/`body` typography rules for
+   every route, not just antd surfaces. This makes it inherit instead, so
+   `.ant-app` is a no-op for typography and the house tokens above stay in
+   control everywhere antd hasn't explicitly opted a component into its own
+   scale. Declared in the `components` layer per the layer order above —
+   antd's own generated rules live in the `antd` layer, so this always
+   cascades after them regardless of source order. */
+@layer components {
+  .ant-app {
+    font-size: inherit;
+    color: inherit;
+    line-height: inherit;
+    font-family: inherit;
+  }
+
+  /* The Hugeicons facade renders one SVG. Keep every desktop product glyph on
+     the 16px minimum grid even when a stale `w-3` utility survives at a call
+     site; unspecified icons use the facade's stronger 20px baseline. */
+  .haulspan-icon {
+    display: inline-flex;
+    min-width: var(--icon-size-compact);
+    min-height: var(--icon-size-compact);
+    width: 1em;
+    height: 1em;
+    flex: none;
+    vertical-align: -0.125em;
+  }
+
+  /* The Button adapter owns one visual grid. Text-button glyphs use 16/20/24
+     and every icon-only button is a true square matching its Ant size. */
+  .bc-kit-button[data-ui-size="xs"] svg,
+  .bc-kit-button[data-ui-size="sm"] svg,
+  .bc-kit-button[data-ui-size="icon-xs"] svg,
+  .bc-kit-button[data-ui-size="icon-sm"] svg {
+    width: var(--icon-size-compact);
+    height: var(--icon-size-compact);
+    font-size: var(--icon-size-compact);
+  }
+  .bc-kit-button[data-ui-size="default"] svg,
+  .bc-kit-button[data-ui-size="icon"] svg {
+    width: var(--icon-size-standard);
+    height: var(--icon-size-standard);
+    font-size: var(--icon-size-standard);
+  }
+  .bc-kit-button[data-ui-size="lg"] svg,
+  .bc-kit-button[data-ui-size="icon-lg"] svg {
+    width: var(--icon-size-prominent);
+    height: var(--icon-size-prominent);
+    font-size: var(--icon-size-prominent);
+  }
+  .bc-kit-button[data-ui-size^="icon"] {
+    aspect-ratio: 1;
+    padding-inline: 0;
+  }
+}
+
+/* Intentionally unlayered: the Button adapter owns icon geometry, so these
+   rules must outrank legacy call-site utilities such as `w-4 h-4` in
+   Tailwind's later utilities layer. The nested SVG follows the square wrapper. */
+.bc-kit-button[data-ui-size="xs"] .haulspan-icon,
+.bc-kit-button[data-ui-size="sm"] .haulspan-icon,
+.bc-kit-button[data-ui-size="icon-xs"] .haulspan-icon,
+.bc-kit-button[data-ui-size="icon-sm"] .haulspan-icon {
+  width: var(--icon-size-compact);
+  height: var(--icon-size-compact);
+  font-size: var(--icon-size-compact);
+}
+.bc-kit-button[data-ui-size="default"] .haulspan-icon,
+.bc-kit-button[data-ui-size="icon"] .haulspan-icon {
+  width: var(--icon-size-standard);
+  height: var(--icon-size-standard);
+  font-size: var(--icon-size-standard);
+}
+.bc-kit-button[data-ui-size="lg"] .haulspan-icon,
+.bc-kit-button[data-ui-size="icon-lg"] .haulspan-icon {
+  width: var(--icon-size-prominent);
+  height: var(--icon-size-prominent);
+  font-size: var(--icon-size-prominent);
+}
+
+/* CommandEmpty is authored before its dynamic options. The Ant-native
+   command boundary keeps it visible only when filtering leaves no option. */
+[data-slot="command-list"]:has(
+    [data-slot="command-item"]:not([hidden])
+  )
+  > [data-slot="command-empty"] {
+  display: none;
+}
+
+/* One page-frame authority for every standard TMS section. Dense workspaces
+   may keep local scroll regions, but their outer content still lands on this
+   16/…/32px responsive gutter and 24/…/40px vertical rhythm. The clamp FLOORS
+   are px for the same reason as `--spacing` above: as `1rem`/`1.5rem` they
+   resolved to 17px/25.5px against the 17px readability root, so the frame's own
+   documented 16/24 floors were never what shipped (old computed → new:
+   inline floor 17→16, block floor 25.5→24, heading bottom 17→16). */
+.haulspan-page-frame {
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 1.5vw, var(--spacing-gutter));
+  padding-block: var(--spacing-page-y);
+}
+
+.haulspan-workspace-heading {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 1.5vw, var(--spacing-gutter));
+  padding-top: 12px;
+  padding-bottom: 4px;
+}
+
+.haulspan-register-frame { padding-top: 8px; }
+
+.haulspan-workspace-toolbar {
+  padding: 8px clamp(16px, 1.5vw, var(--spacing-gutter));
+  background: var(--card);
+  border-block: 1px solid var(--border);
+}
+
+/* Density belongs to the table workspace, including consumer-authored cells.
+   Rows may grow for wrapped routes/vehicles; never clip important content. */
+[data-slot="data-table"] { min-width: 0; }
+[data-slot="data-table"] .ant-table { font-size: 14px; line-height: 20px; }
+[data-slot="data-table"] .ant-table-thead > tr > th {
+  height: 40px;
+  padding-block: 4px;
+}
+[data-slot="data-table"] .ant-table-tbody > tr:not(.ant-table-measure-row) > td {
+  height: 48px;
+  padding-block: 4px;
+}
+[data-slot="data-table"][data-density="compact"] .ant-table-tbody > tr:not(.ant-table-measure-row) > td {
+  height: 40px;
+  padding-block: 0;
+}
+[data-slot="data-table"] .ant-table-cell .text-sm { font-size: 14px; line-height: 20px; }
+[data-slot="data-table"] .ant-table-cell .text-xs { font-size: 12px; line-height: 16px; }
+[data-slot="data-table"] .ant-table-cell.text-right button { justify-content: flex-end; text-align: right; }
+
+@media (max-width: 767px) {
+  .haulspan-workspace-toolbar { position: static; }
+}
+
+/* Zebra striping (readability, 2026-07-06; strengthened 2026-07-07): dispatchers
+   track rows across wide money tables; alternating tint cuts row-skipping
+   errors. Scoped to the shared table primitive's tbody via data-slot so EVERY
+   DataTable/report table gets it with zero markup changes. :not() guards keep
+   hover and selected states (which are utility classes of equal specificity)
+   unambiguously on top. Virtualized tables re-window rows on scroll, so parity
+   can shift mid-scroll — cosmetic, accepted. Print styles force a white page
+   and are unaffected (rule below).
+   OWNER OVERRIDE (2026-07-07): light zebra bumped 35%→55% — with the new
+   vertical gridlines the old 35% tint read as too faint to anchor a row.
+   Dark mode is intentionally NOT bumped to 55%: dark --muted already reads
+   proportionally stronger against the dark --background than light --muted
+   does against white, so 35% there was already sufficiently visible; keeping
+   it at 35% avoids an over-dark dark-mode stripe. */
+[data-slot="table-body"] tr:nth-child(even):not([data-state="selected"]):not(:hover) {
+  background-color: color-mix(in oklab, var(--muted) 55%, transparent);
+}
+.dark [data-slot="table-body"] tr:nth-child(even):not([data-state="selected"]):not(:hover) {
+  background-color: color-mix(in oklab, var(--muted) 35%, transparent);
+}
+@media print {
+  /* Must also override the .dark zebra rule above (which now exists and has
+     higher specificity via the class selector) — printing FROM dark mode is
+     possible and must still force a white page, not a grey-striped one. */
+  [data-slot="table-body"] tr:nth-child(even):not([data-state="selected"]):not(:hover),
+  .dark [data-slot="table-body"] tr:nth-child(even):not([data-state="selected"]):not(:hover) {
+    background-color: transparent;
+  }
+}
+
+/* DataTable v2 zebra (ANTD-MIGRATION-PLAN BD-19 — ported, not killed).
+   antd's `<Table>` renders its own `.ant-table-tbody` DOM (no [data-slot]
+   attribute to hook), so kit/data-table/core.tsx applies a `.bc-dtv2-zebra`
+   class to alternating rows (0-based index 1,3,5… — same parity as
+   `nth-child(even)` above) instead of relying on structural CSS. SAME
+   --muted color-mix values as the v1 rule above, both themes; `:not(:hover)`
+   on the row (not a `td`-level guard) mirrors the v1 selector shape exactly
+   so antd's own row-hover tint still wins on top. */
+.ant-table-tbody > tr.bc-dtv2-zebra:not(:hover) > td {
+  background-color: color-mix(in oklab, var(--muted) 55%, transparent);
+}
+.dark .ant-table-tbody > tr.bc-dtv2-zebra:not(:hover) > td {
+  background-color: color-mix(in oklab, var(--muted) 35%, transparent);
+}
+
+/* rc-table duplicates column titles inside an aria-hidden measurement row.
+   Sort/selection titles are interactive, so hide only the duplicate from
+   focus and the AX tree while preserving its measurable layout box. */
+[data-slot="table-container"] .ant-table-measure-row {
+  visibility: hidden;
+}
+
+/* Ant owns the color and cell-spacing tokens; these two structural rules make
+   the hierarchy explicit without creating a second palette authority. */
+[data-slot="table-container"] .ant-table-thead > tr > th {
+  min-height: 44px;
+  font-weight: 650;
+  letter-spacing: 0.015em;
+  border-bottom-color: var(--border-strong);
+}
+[data-slot="table-container"] .ant-table-tbody > tr > td {
+  min-height: 44px;
+}
+[data-slot="table-container"] .ant-table-tbody > tr:hover > td:first-child {
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+/* ─── Print — statement document (Phase S) ────────────────────────────────────
+   Browser print-to-PDF over /settlements/[id]/statement IS the v1 PDF export.
+   The statement view renders a .print-document; app chrome (sidebar, page
+   toolbar) is tagged .print-hide. At print time we drop the chrome, force a
+   white page with black ink (tokenized greys would print as faint grey), and
+   keep table rows / sections from splitting across page boundaries. */
+@media print {
+  /* Kill app chrome and anything explicitly opted out of print. The AppShell
+     renders the nav sidebar as the page's only top-level <aside> and the top
+     bar as a sticky <header>; both are chrome, not statement content. */
+  .print-hide,
+  aside,
+  body header {
+    display: none !important;
+  }
+
+  /* BUG (F4): the `body header` rule above is a DESCENDANT selector, so it also
+     hid the <header> INSIDE .print-document (eBOL BOL, invoice, statement) —
+     printed docs lost their carrier identity + title block. Restore just the
+     document's own header (higher specificity + later cascade beats body header). */
+  .print-document header {
+    display: block !important;
+  }
+
+  /* White page, black ink — the statement is a financial document, not a
+     dark-mode screen. Force the token surfaces to print-safe values. */
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .print-document {
+    color: #000 !important;
+    background: #fff !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Let the document own the printable width; strip app layout padding. */
+  .print-document,
+  .print-document * {
+    box-shadow: none !important;
+  }
+
+  /* Muted text prints as legible dark grey rather than near-invisible. */
+  .print-document .text-muted-foreground {
+    color: #444 !important;
+  }
+
+  /* Keep sections, table rows, header, and totals from splitting mid-row. */
+  .print-document header,
+  .print-document section,
+  .print-document tr,
+  .print-document thead,
+  .print-document tfoot {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Repeat table headers on each printed page. */
+  .print-document thead {
+    display: table-header-group;
+  }
+
+  /* Standard letter margins. */
+  @page {
+    margin: 0.5in;
+  }
+
+  /* Trip reports can be opened inside a portaled drawer. During the explicit
+     Print / PDF action, hide the surrounding application tree and reveal only
+     the native report document. Visibility (rather than display on ancestors)
+     lets the report remain printable even when its Drawer ancestor is hidden. */
+  body.trip-report-printing * {
+    visibility: hidden !important;
+  }
+
+  body.trip-report-printing .trip-report-print-document,
+  body.trip-report-printing .trip-report-print-document * {
+    visibility: visible !important;
+  }
+
+  body.trip-report-printing .trip-report-print-document {
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    page: trip-report;
+  }
+
+  /* Manifest columns need horizontal room; named-page scope keeps invoices and
+     statements on their existing portrait contract. Chromium honors this for
+     both printer output and Save as PDF. */
+  @page trip-report {
+    size: landscape;
+    margin: 0.4in;
+  }
+}
+
+/* ── Driver TMA — Signal Lane structural styles ────────────────────────────
+   Color/type/spacing/motion variables are generated from
+   src/lib/tma/core/tokens.ts into src/app/tma/tokens.css. This block consumes
+   those variables only; it is not a second token source. */
+.tma-root {
+  --tma-safe-area-top: calc(
+    var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)
+  );
+  --tma-safe-area-bottom: calc(
+    var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px)
+  );
+  width: 100%;
+  min-height: var(--tg-viewport-stable-height, 100dvh);
+  padding-top: var(--tma-safe-area-top);
+  padding-bottom: var(--tma-safe-area-bottom);
+  padding-left: calc(var(--tg-safe-area-inset-left, 0px) + var(--tg-content-safe-area-inset-left, 0px));
+  padding-right: calc(
+    var(--tg-safe-area-inset-right, 0px) + var(--tg-content-safe-area-inset-right, 0px)
+  );
+  background: var(--tma-secondary-bg);
+  color: var(--tma-text);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--tma-font-sans);
+}
+
+.tma-root .font-mono {
+  font-family: var(--tma-font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.tma-root [data-slot="button"] {
+  min-height: var(--tma-touch-target-min);
+  border-radius: var(--tma-radius-control);
+  transition:
+    transform var(--tma-duration-fast) var(--tma-ease-standard),
+    filter var(--tma-duration-fast) var(--tma-ease-standard),
+    opacity var(--tma-duration-fast) var(--tma-ease-standard),
+    color var(--tma-duration-fast) var(--tma-ease-standard),
+    border-color var(--tma-duration-fast) var(--tma-ease-standard),
+    background-color var(--tma-duration-fast) var(--tma-ease-standard);
+}
+
+.tma-root [data-slot="button"][data-variant="default"] {
+  border-color: transparent;
+  background: var(--tma-button);
+  color: var(--tma-button-text);
+}
+
+.tma-root [data-slot="button"][data-variant="default"]:not(:disabled):hover {
+  filter: brightness(0.92);
+}
+
+.tma-root [data-slot="button"][data-variant="outline"] {
+  border-color: var(--tma-separator);
+  background: rgb(var(--tma-color-surface-container-lowest) / 1);
+  color: var(--tma-text);
+}
+
+.tma-root [data-slot="button"][data-variant="outline"]:not(:disabled):hover {
+  border-color: rgb(var(--tma-color-outline) / 1);
+  background: rgb(var(--tma-color-surface-container-high) / 1);
+}
+
+.tma-root [data-slot="button"][data-variant="destructive"] {
+  border-color: transparent;
+  background: rgb(var(--tma-color-danger-soft) / 1);
+  color: rgb(var(--tma-color-danger-ink) / 1);
+}
+
+.tma-root [data-slot="button"][data-variant="destructive"]:not(:disabled):hover {
+  background: rgb(var(--tma-color-danger-solid) / 1);
+  color: rgb(var(--tma-color-ink-inverse) / 1);
+}
+
+.tma-root .tma-animate-in {
+  animation: tma-fade-up var(--tma-duration-base) var(--tma-ease-standard) both;
+}
+
+.tma-root .tma-panel {
+  background: var(--tma-section-bg);
+  border-radius: var(--tma-radius-surface);
+  box-shadow: var(--tma-shadow-subtle);
+}
+
+.tma-root .tma-list-card {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tma-space-3);
+  border-radius: var(--tma-radius-card);
+  background: var(--tma-section-bg);
+  box-shadow: var(--tma-shadow-subtle);
+  padding: var(--tma-space-4);
+  cursor: pointer;
+  transition:
+    transform var(--tma-duration-fast) var(--tma-ease-standard),
+    box-shadow var(--tma-duration-fast) var(--tma-ease-standard),
+    background-color var(--tma-duration-fast) var(--tma-ease-standard);
+}
+
+.tma-root .tma-list-card:active {
+  transform: scale(0.99);
+}
+
+.tma-root .tma-list-card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--tma-focus-ring);
+}
+
+.tma-root .tma-list-card:hover {
+  background: rgb(var(--tma-color-surface-bright) / 1);
+  box-shadow: var(--tma-shadow-soft);
+}
+
+.tma-root .tma-tabbar {
+  bottom: var(--tma-safe-area-bottom);
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--tma-space-1);
+  border-top: 1px solid var(--tma-separator);
+  background: var(--tma-section-bg);
+  padding-top: var(--tma-space-1);
+  /* Root padding places the bar correctly at rest; the sticky offset preserves
+     that same safe gap while long content scrolls behind it. */
+  padding-bottom: var(--tma-space-1);
+}
+
+.tma-root .tma-tab {
+  color: var(--tma-hint);
+  min-height: var(--tma-touch-target-min);
+  border-radius: var(--tma-radius-card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--tma-space-1);
+  transition:
+    color var(--tma-duration-fast) var(--tma-ease-standard),
+    background-color var(--tma-duration-fast) var(--tma-ease-standard),
+    transform var(--tma-duration-fast) var(--tma-ease-standard);
+}
+
+.tma-root .tma-tab:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--tma-focus-ring);
+}
+
+.tma-root .tma-tab-active {
+  color: var(--tma-accent-text);
+  background: var(--tma-accent-soft-strong);
+}
+
+.tma-root .tma-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--tma-radius-pill);
+  padding: var(--tma-space-1) var(--tma-space-2);
+  font-size: var(--tma-type-label-size);
+  line-height: var(--tma-type-label-line);
+  font-weight: var(--tma-type-label-weight);
+  letter-spacing: var(--tma-type-label-tracking);
+  border: 1px solid transparent;
+}
+
+.tma-root .tma-chip-done {
+  color: var(--tma-chip-success-text);
+  background: var(--tma-success-soft);
+}
+
+.tma-root .tma-chip-active {
+  color: var(--tma-text);
+  background: var(--tma-accent-soft);
+}
+
+.tma-root .tma-route-beam {
+  position: relative;
+  padding-inline-start: var(--tma-space-3);
+}
+
+.tma-root .tma-route-beam::before {
+  position: absolute;
+  top: 50%;
+  left: var(--tma-space-1);
+  width: var(--tma-space-1);
+  height: var(--tma-space-3);
+  border-radius: var(--tma-radius-pill);
+  background: rgb(var(--tma-color-signal-action) / 1);
+  content: "";
+  transform: translateY(-50%);
+}
+
+.tma-root .tma-chip-pending {
+  color: var(--tma-hint);
+  border-color: var(--tma-chip-pending-border);
+  background: var(--tma-chip-pending-bg);
+}
+
+.tma-root .tma-chip-neutral {
+  color: var(--tma-text);
+  border-color: var(--tma-chip-pending-border);
+  background: var(--tma-chip-pending-bg);
+}
+
+.tma-root .tma-chip-warning {
+  color: rgb(var(--tma-color-warning-ink) / 1);
+  border-color: rgb(var(--tma-color-warning-solid) / 0.32);
+  background: rgb(var(--tma-color-warning-soft) / 1);
+}
+
+.tma-root .tma-chip-danger {
+  color: var(--tma-chip-danger-text);
+  border-color: rgb(var(--tma-color-danger-solid) / 0.32);
+  background: var(--tma-danger-soft);
+}
+
+.tma-root .tma-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tma-space-1);
+}
+
+.tma-root .tma-divider {
+  height: 1px;
+  width: 100%;
+  background: var(--tma-separator);
+}
+
+.tma-root .tma-surface {
+  padding: var(--tma-space-4);
+  border-radius: var(--tma-radius-card);
+  background: var(--tma-section-bg);
+  box-shadow: var(--tma-shadow-subtle);
+}
+
+.tma-root .tma-visual-kit {
+  border-radius: var(--tma-radius-card);
+  background: var(--tma-section-bg);
+  box-shadow: var(--tma-shadow-subtle);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--tma-space-2);
+  padding-top: var(--tma-space-4);
+  padding-bottom: var(--tma-space-4);
+}
+
+.tma-root .tma-visual-kit-media {
+  width: min(280px, 72vw);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--tma-radius-card);
+  padding: var(--tma-space-1);
+  margin: 0 auto;
+  background: rgb(var(--tma-color-surface-container-high) / 1);
+  border: 1px solid rgb(var(--tma-color-outline) / 0.27);
+}
+
+.tma-root .tma-visual-kit-image {
+  width: min(252px, 68vw);
+  height: auto;
+  border-radius: var(--tma-radius-card);
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--tma-duration-fast) var(--tma-ease-standard);
+  box-shadow: 0 10px 24px rgb(var(--tma-color-ink) / 0.1);
+}
+
+.tma-root .tma-visual-kit-image--framed {
+  border: 1px solid rgb(var(--tma-color-outline) / 0.22);
+}
+
+.tma-root .tma-quick-action {
+  min-height: var(--tma-touch-target-min);
+  border-radius: var(--tma-radius-control);
+  border: 1px solid rgb(var(--tma-color-signal-ink) / 0.35);
+  color: var(--tma-accent-text);
+  background: var(--tma-accent-soft);
+  font-size: var(--tma-type-bodySmall-size);
+  line-height: var(--tma-type-bodySmall-line);
+  font-weight: var(--tma-type-bodySmall-weight);
+  letter-spacing: var(--tma-type-bodySmall-tracking);
+}
+
+.tma-root .tma-quick-action:disabled {
+  opacity: 0.55;
+}
+
+.tma-root .tma-quick-action:not(:disabled):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--tma-focus-ring);
+}
+
+.tma-root .tma-quick-action:not(:disabled):hover {
+  filter: brightness(1.02);
+}
+
+.tma-root .tma-hero {
+  border-radius: var(--tma-radius-hero);
+  background: rgb(var(--tma-color-surface-container) / 1);
+  box-shadow: var(--tma-shadow-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.tma-root .tma-compact-label {
+  font-size: var(--tma-type-label-size);
+  line-height: var(--tma-type-label-line);
+  font-weight: var(--tma-type-label-weight);
+  text-transform: uppercase;
+  letter-spacing: var(--tma-type-label-tracking);
+  color: var(--tma-hint);
+}
+
+.tma-root .tma-kpi {
+  display: grid;
+  gap: var(--tma-space-2);
+  padding: var(--tma-space-4);
+  border-radius: var(--tma-radius-card);
+  background: rgb(var(--tma-color-surface-container) / 1);
+}
+
+.tma-root .tma-kpi-label {
+  color: var(--tma-hint);
+  font-size: var(--tma-type-caption-size);
+  line-height: var(--tma-type-caption-line);
+  font-weight: var(--tma-type-caption-weight);
+  letter-spacing: var(--tma-type-caption-tracking);
+  text-transform: uppercase;
+}
+
+.tma-root .tma-kpi-value {
+  font-size: var(--tma-type-title-size);
+  line-height: var(--tma-type-title-line);
+  font-weight: var(--tma-type-title-weight);
+  letter-spacing: var(--tma-type-title-tracking);
+  color: var(--tma-text);
+}
+
+.tma-root .tma-utility-strip {
+  display: flex;
+  gap: var(--tma-space-2);
+  border-radius: var(--tma-radius-card);
+  background: rgb(var(--tma-color-surface-container-low) / 1);
+  padding: var(--tma-space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tma-root .tma-kv-grid {
+  display: grid;
+  gap: var(--tma-space-2);
+}
+
+.tma-root .tma-kv-grid.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tma-root .tma-kv {
+  background: rgb(var(--tma-color-surface-container) / 1);
+  border-radius: var(--tma-radius-control);
+  padding: var(--tma-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--tma-space-1);
+}
+
+.tma-root .tma-kv-label {
+  font-size: var(--tma-type-caption-size);
+  line-height: var(--tma-type-caption-line);
+  font-weight: var(--tma-type-caption-weight);
+  letter-spacing: var(--tma-type-caption-tracking);
+  text-transform: uppercase;
+  color: var(--tma-hint);
+}
+
+.tma-root .tma-kv-value {
+  font-size: var(--tma-type-body-size);
+  line-height: var(--tma-type-body-line);
+  letter-spacing: var(--tma-type-body-tracking);
+  color: var(--tma-text);
+  font-weight: var(--tma-type-body-weight);
+}
+
+.tma-root .tma-status-chip {
+  border-radius: var(--tma-radius-pill);
+  border: 1px solid var(--tma-separator);
+  padding: var(--tma-space-1) var(--tma-space-2);
+  font-size: var(--tma-type-label-size);
+  line-height: var(--tma-type-label-line);
+  font-weight: var(--tma-type-label-weight);
+  letter-spacing: var(--tma-type-label-tracking);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tma-space-1);
+  width: fit-content;
+}
+
+/* Status chip text uses the dedicated --tma-chip-*-text tokens, not the raw
+   --tma-destructive-text/--tma-accent-text/--tma-success-fill values: this
+   label-scale text is normal-size under WCAG (needs 4.5:1), and the raw
+   values fail against the soft chip background in light mode. */
+.tma-root .tma-status-pending {
+  border-color: rgb(var(--tma-color-danger-solid) / 0.22);
+  color: var(--tma-chip-danger-text);
+  background: var(--tma-danger-soft);
+}
+
+.tma-root .tma-status-upcoming {
+  border-color: var(--tma-chip-pending-border);
+  color: var(--tma-text);
+  background: var(--tma-chip-pending-bg);
+}
+
+.tma-root .tma-status-in-transit {
+  border-color: var(--tma-chip-pending-border);
+  color: var(--tma-text);
+  background: var(--tma-chip-pending-bg);
+}
+
+.tma-root .tma-status-delayed {
+  border-color: rgb(var(--tma-color-warning-solid) / 0.32);
+  color: rgb(var(--tma-color-warning-ink) / 1);
+  background: rgb(var(--tma-color-warning-soft) / 1);
+}
+
+.tma-root .tma-status-delivered {
+  border-color: rgb(var(--tma-color-success-solid) / 0.24);
+  color: var(--tma-chip-success-text);
+  background: var(--tma-success-soft);
+}
+
+.tma-root button:not(:disabled):active,
+.tma-root [role="button"]:not([aria-disabled="true"]):active {
+  transform: scale(0.985);
+  opacity: 0.94;
+}
+
+@keyframes tma-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Skeleton shimmer. A moving highlight reads as "loading" where a flat grey
+   block reads as "broken", and the bars are shaped like the content they stand
+   in for so the layout does not jump when real data lands. */
+.tma-root .tma-skeleton-bar {
+  background: linear-gradient(
+    90deg,
+    var(--tma-surface-2, #f1f3f6) 25%,
+    var(--tma-surface-3, #e6e9ee) 37%,
+    var(--tma-surface-2, #f1f3f6) 63%
+  );
+  background-size: 400% 100%;
+  animation: tma-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes tma-shimmer {
+  from {
+    background-position: 100% 50%;
+  }
+  to {
+    background-position: 0 50%;
+  }
+}
+
+/* Pull-to-refresh spinner. */
+.tma-root .tma-spin {
+  animation: tma-spin 900ms linear infinite;
+}
+
+@keyframes tma-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Respect the OS-level motion preference: kill the card-mount fade/slide and
+   the hover/press transitions used across the TMA shell. */
+@media (prefers-reduced-motion: reduce) {
+  .tma-root .tma-animate-in {
+    animation: none;
+  }
+  .tma-root .animate-spin,
+  .tma-root .animate-pulse,
+  .tma-root .tma-spin {
+    animation: none;
+  }
+  /* Skeletons keep their surface but stop moving — the shape still communicates
+     loading without the motion. */
+  .tma-root .tma-skeleton-bar {
+    animation: none;
+    background: var(--tma-surface-2, #f1f3f6);
+  }
+  .tma-root .tma-list-card,
+  .tma-root .tma-tab,
+  .tma-root .tma-visual-kit-image {
+    transition: none;
+  }
+}
+
+.tma-header {
+  width: 100%;
+  max-width: var(--tma-content-max);
+  margin-inline: auto;
+  border-color: var(--tma-separator);
+  background: var(--tma-section-bg);
+  position: sticky;
+  top: var(--tma-safe-area-top);
+  z-index: 10;
+}
+
+.tma-root .tma-inspection-header {
+  top: var(--tma-safe-area-top);
+}
+
+.tma-main {
+  width: 100%;
+  max-width: var(--tma-content-max);
+  margin-inline: auto;
+  flex: 1;
+  min-height: 0;
+  /* Column so the bottom tab bar can `margin-top: auto` itself to the viewport
+     bottom on SHORT screens (sticky bottom-0 alone only pins while content
+     overflows — on a short screen the nav rode up under the content). */
+  display: flex;
+  flex-direction: column;
+}

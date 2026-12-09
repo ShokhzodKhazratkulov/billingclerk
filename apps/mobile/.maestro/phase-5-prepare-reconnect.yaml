@@ -1,0 +1,11 @@
+appId: com.billingclerk.ios
+---
+- scrollUntilVisible:
+    element:
+      text: "Mark delivery arrival"
+    direction: UP
+- tapOn:
+    text: "Mark delivery arrival"
+    index: 1
+- waitForAnimationToEnd
+- assertVisible: "Complete delivery inspection"

@@ -1,0 +1,4 @@
+Subject: Chargeback initiated on invoice 5099
+A chargeback has been initiated for invoice 5099, order 17601234.
+Disputed amount: $2,100.00
+The funds have been recalled pending resolution.

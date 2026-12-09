@@ -1,0 +1,78 @@
+appId: com.billingclerk.ios
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: "More", timeout: 30000 }
+- tapOn: "More"
+- scrollUntilVisible:
+    element:
+      text: "Driver"
+    direction: DOWN
+- tapOn: "Driver"
+- tapOn: "Today"
+- tapOn: "Start Pre-trip inspection"
+- extendedWaitUntil:
+    visible: "Confirm section clear"
+    timeout: 10000
+- assertVisible: "Truck 101 + Trailer 7 · assigned trip"
+
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Engine Compartment" }, direction: DOWN }
+- tapOn: "Next: Engine Compartment"
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Tires & Wheels" }, direction: DOWN }
+- tapOn: "Next: Tires & Wheels"
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Brakes & Air" }, direction: DOWN }
+- tapOn: "Next: Brakes & Air"
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Lights" }, direction: DOWN }
+- tapOn: "Next: Lights"
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Cab" }, direction: DOWN }
+- tapOn: "Next: Cab"
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Decks & Hydraulics" }, direction: DOWN }
+- tapOn: "Next: Decks & Hydraulics"
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Cargo Securement" }, direction: DOWN }
+- tapOn: "Next: Cargo Securement"
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Height & Clearance" }, direction: DOWN }
+- tapOn: "Next: Height & Clearance"
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Next: Emergency Kit" }, direction: DOWN }
+- tapOn: "Next: Emergency Kit"
+- scrollUntilVisible: { element: { text: "Confirm section clear" }, direction: UP }
+- tapOn: "Confirm section clear"
+- scrollUntilVisible: { element: { text: "Review & sign" }, direction: DOWN }
+- tapOn: "Review & sign"
+
+- assertVisible: "Safe to operate"
+- assertVisible: "Truck 101 + Trailer 7 · assigned trip"
+- scrollUntilVisible:
+    element:
+      text: "Driver signature drawing area"
+    direction: DOWN
+    centerElement: true
+- swipe:
+    from:
+      text: "Driver signature drawing area"
+    direction: RIGHT
+    duration: 800
+- scrollUntilVisible: { element: { text: "Submit inspection" }, direction: DOWN }
+- tapOn: "Submit inspection"
+- extendedWaitUntil:
+    visible: "Inspection logged"
+    timeout: 15000
+- assertVisible:
+    id: "pti-server-confirmed"
+- takeScreenshot: "phase-pti-happy-path"

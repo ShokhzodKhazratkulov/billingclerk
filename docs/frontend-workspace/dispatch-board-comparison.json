@@ -1,0 +1,160 @@
+[
+  {
+    "viewport": 1366,
+    "before": {
+      "boardY": 208,
+      "boardWidth": 1093.03,
+      "boardHeight": 2062.28,
+      "columns": [
+        304,
+        304,
+        304
+      ],
+      "rightUnused": 148.03,
+      "documentWidth": 1366
+    },
+    "after": {
+      "boardY": 208,
+      "boardWidth": 1093.03,
+      "boardHeight": 508,
+      "columns": [
+        356.34,
+        356.34,
+        356.34
+      ],
+      "rightUnused": 0.0,
+      "documentWidth": 1366
+    },
+    "lists": [
+      {
+        "label": "Pending load cards",
+        "y": 253,
+        "h": 77.25,
+        "scrollHeight": 77,
+        "clientHeight": 77,
+        "tabIndex": 0
+      },
+      {
+        "label": "In Transit load cards",
+        "y": 253,
+        "h": 462,
+        "scrollHeight": 1996,
+        "clientHeight": 462,
+        "tabIndex": 0
+      },
+      {
+        "label": "Delivered load cards",
+        "y": 253,
+        "h": 462,
+        "scrollHeight": 775,
+        "clientHeight": 462,
+        "tabIndex": 0
+      }
+    ],
+    "groups": [
+      {
+        "role": "group",
+        "text": "BD\nBulk Driver\n\nBULK-00000\n\n$1,000.00\n\nBulk Broker 00000\n\nBill\nDallas, TX\nAustin, TX\n\nBULK-00001\n\n$1,000.01\n\nBulk Broker 00001\n\nBill\nDallas, TX\nAustin, TX\n\nBULK-00002\n\n$1,000.02\n\nBulk Broker 00002\n\nBill\nDallas, TX\nAustin, TX\n\nBULK-00003\n\n$1,000.03\n\nBulk Broker 00003\n\nBill\nDallas, TX\nAustin, TX\n\nBULK-00004\n\n$1,000.04\n\nBulk Broker 00004\n\nBill\nDallas, TX\nAustin, TX\n\nBULK-00005\n\n$1,000.05\n\nBulk Broker",
+        "x": 629.828125,
+        "y": 261,
+        "w": 338.34375,
+        "h": 1630.578125
+      },
+      {
+        "role": "group",
+        "text": "TD\nTest Driver\n\nL-1001\n\n$1,000.00\n\nAcme Freight\n\nBill\nDallas, TX\nAustin, TX\n\nL-1003\n\n$2,500.00\n\nZenith Hauling\n\nBill\nMiami, FL\nTampa, FL\n\nL-1002\n\n$900.00\n\nBeta Logistics\n\nBill\nReno, NV\nBoise, ID",
+        "x": 629.828125,
+        "y": 1903.578125,
+        "w": 338.34375,
+        "h": 337.703125
+      },
+      {
+        "role": "group",
+        "text": "BD\nBulk Driver\n\nQA-7002\n\n$1,150.00\n\nFrontend Test Carrier 2\n\nBill\nDallas, TX\nAustin, TX\n\nQA-7003\n\n$1,400.00\n\nFrontend Test Carrier 3\n\nBill\nDallas, TX\nAustin, TX\n\nQA-7004\n\n$1,650.00\n\nFrontend Test Carrier 4\n\nBill\nDallas, TX\nAustin, TX\n\nQA-7005\n\n$1,900.00\n\nFrontend Test Carrier 5\n\nBill\nDallas, TX\nAustin, TX\n\nQA-7006\n\n$2,150.00\n\nFrontend Test Carrier 6\n\nBill\nDallas, TX\nAustin, TX\n\nQA-7007\n\n$2,400.00\n",
+        "x": 998.171875,
+        "y": 261,
+        "w": 338.34375,
+        "h": 758.640625
+      }
+    ]
+  },
+  {
+    "viewport": 1920,
+    "before": {
+      "boardY": 208,
+      "boardWidth": 1640,
+      "boardHeight": 2062.28,
+      "columns": [
+        304,
+        304,
+        304
+      ],
+      "rightUnused": 695,
+      "documentWidth": 1920
+    },
+    "after": {
+      "boardY": 208,
+      "boardWidth": 1640,
+      "boardHeight": 820,
+      "columns": [
+        538.66,
+        538.67,
+        538.67
+      ],
+      "rightUnused": 0.0,
+      "documentWidth": 1920
+    },
+    "lists": [
+      {
+        "label": "Pending load cards",
+        "y": 253,
+        "h": 77.25,
+        "scrollHeight": 77,
+        "clientHeight": 77,
+        "tabIndex": 0
+      },
+      {
+        "label": "In Transit load cards",
+        "y": 253,
+        "h": 774,
+        "scrollHeight": 1996,
+        "clientHeight": 774,
+        "tabIndex": 0
+      },
+      {
+        "label": "Delivered load cards",
+        "y": 253,
+        "h": 774,
+        "scrollHeight": 775,
+        "clientHeight": 774,
+        "tabIndex": 0
+      }
+    ],
+    "groups": [
+      {
+        "role": "group",
+        "text": "BD\nBulk Driver\n\nBULK-00000\n\n$1,000.00\n\nBulk Broker 00000\n\nBill\nDallas, TX\nAustin, TX\n\nBULK-00001\n\n$1,000.01\n\nBulk Broker 00001\n\nBill\nDallas, TX\nAustin, TX\n\nBULK-00002\n\n$1,000.02\n\nBulk Broker 00002\n\nBill\nDallas, TX\nAustin, TX\n\nBULK-00003\n\n$1,000.03\n\nBulk Broker 00003\n\nBill\nDallas, TX\nAustin, TX\n\nBULK-00004\n\n$1,000.04\n\nBulk Broker 00004\n\nBill\nDallas, TX\nAustin, TX\n\nBULK-00005\n\n$1,000.05\n\nBulk Broker",
+        "x": 815.65625,
+        "y": 261,
+        "w": 520.671875,
+        "h": 1630.578125
+      },
+      {
+        "role": "group",
+        "text": "TD\nTest Driver\n\nL-1001\n\n$1,000.00\n\nAcme Freight\n\nBill\nDallas, TX\nAustin, TX\n\nL-1003\n\n$2,500.00\n\nZenith Hauling\n\nBill\nMiami, FL\nTampa, FL\n\nL-1002\n\n$900.00\n\nBeta Logistics\n\nBill\nReno, NV\nBoise, ID",
+        "x": 815.65625,
+        "y": 1903.578125,
+        "w": 520.671875,
+        "h": 337.703125
+      },
+      {
+        "role": "group",
+        "text": "BD\nBulk Driver\n\nQA-7002\n\n$1,150.00\n\nFrontend Test Carrier 2\n\nBill\nDallas, TX\nAustin, TX\n\nQA-7003\n\n$1,400.00\n\nFrontend Test Carrier 3\n\nBill\nDallas, TX\nAustin, TX\n\nQA-7004\n\n$1,650.00\n\nFrontend Test Carrier 4\n\nBill\nDallas, TX\nAustin, TX\n\nQA-7005\n\n$1,900.00\n\nFrontend Test Carrier 5\n\nBill\nDallas, TX\nAustin, TX\n\nQA-7006\n\n$2,150.00\n\nFrontend Test Carrier 6\n\nBill\nDallas, TX\nAustin, TX\n\nQA-7007\n\n$2,400.00\n",
+        "x": 1366.328125,
+        "y": 261,
+        "w": 520.671875,
+        "h": 758.640625
+      }
+    ]
+  }
+]

@@ -1,0 +1,340 @@
+appId: com.billingclerk.ios
+---
+- stopApp
+- launchApp
+- waitForAnimationToEnd
+
+- tapOn: "More"
+- waitForAnimationToEnd
+- tapOn: "More"
+- assertVisible: "Preview roles"
+- scrollUntilVisible:
+    element:
+      text: "Driver"
+    direction: DOWN
+- tapOn: "Driver"
+- waitForAnimationToEnd
+
+- tapOn: "Loads"
+- waitForAnimationToEnd
+- tapOn: "Loads"
+- assertVisible: "Search loads"
+- scrollUntilVisible:
+    element:
+      text: "Open load BC-10491, from Newark, NJ to Richmond, VA"
+    direction: DOWN
+- tapOn: "Open load BC-10491, from Newark, NJ to Richmond, VA"
+- waitForAnimationToEnd
+
+- scrollUntilVisible:
+    element:
+      text: "Acknowledge assignment"
+    direction: DOWN
+- assertVisible: "NEXT REQUIRED ACTION"
+- assertVisible: "Acknowledge assignment"
+- tapOn:
+    text: "Acknowledge assignment"
+    index: 1
+- waitForAnimationToEnd
+- assertVisible: "Mark pickup arrival"
+- tapOn:
+    text: "Mark pickup arrival"
+    index: 1
+- waitForAnimationToEnd
+- assertVisible: "Validate VIN"
+
+- tapOn:
+    text: "Validate VIN"
+    index: 1
+- assertVisible: "Validate vehicle VIN"
+- assertVisible: "WP0AA2Y10PSA10491"
+- tapOn: "Validate VIN"
+- waitForAnimationToEnd
+
+- assertVisible: "Complete pickup inspection"
+- assertVisible: "3 of 8 controls complete · Vin Verified"
+- takeScreenshot: "phase-4-driver-workflow-vin-verified"
+
+- tapOn:
+    text: "Complete pickup inspection"
+    index: 1
+- waitForAnimationToEnd
+- assertVisible: "PICKUP EVIDENCE"
+- scrollUntilVisible:
+    element:
+      text: "Choose Odometer from Photos"
+    direction: DOWN
+- tapOn: "Choose Odometer from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Choose Left side from Photos"
+    direction: DOWN
+- tapOn: "Choose Left side from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Choose Front from Photos"
+    direction: DOWN
+
+- tapOn: "Choose Front from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Choose Right side from Photos"
+    direction: DOWN
+
+- tapOn: "Choose Right side from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Choose Rear from Photos"
+    direction: DOWN
+
+- tapOn: "Choose Rear from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Choose Top from Photos"
+    direction: DOWN
+
+- tapOn: "Choose Top from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Choose Keys from Photos"
+    direction: DOWN
+
+- tapOn: "Choose Keys from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Choose VIN number from Photos"
+    direction: DOWN
+
+- tapOn: "Choose VIN number from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd
+- assertVisible: "VIN number photo, captured"
+- takeScreenshot: "phase-4-pickup-required-evidence"
+
+- tapOn: "Continue to damage"
+- waitForAnimationToEnd
+- assertVisible: "CONDITION REPORT"
+- tapOn: "Continue to review"
+- waitForAnimationToEnd
+- assertVisible: "EVIDENCE REVIEW"
+- assertVisible: "8 photos · 0 damages · 0 synced"
+- tapOn: "Continue to sign"
+- waitForAnimationToEnd
+- assertVisible: "LEGAL HANDOFF"
+- assertVisible: "Signer full name"
+
+- tapOn: "Signer full name"
+- inputText: "Alex Morgan"
+- pressKey: ENTER
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Consignor signature drawing area"
+    direction: DOWN
+    centerElement: true
+- swipe:
+    from:
+      text: "Consignor signature drawing area"
+    direction: RIGHT
+    duration: 800
+- scrollUntilVisible:
+    element:
+      text: "Driver signature drawing area"
+    direction: DOWN
+    centerElement: true
+- swipe:
+    from:
+      text: "Driver signature drawing area"
+    direction: RIGHT
+    duration: 800
+- takeScreenshot: "phase-4-pickup-signed"
+- tapOn: "Finish pickup"
+- extendedWaitUntil:
+    visible: "Start transit"
+    timeout: 15000
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+
+- scrollUntilVisible:
+    element:
+      text: "Start transit"
+    direction: UP
+- tapOn:
+    text: "Start transit"
+    index: 1
+- runFlow:
+    when:
+      visible: "Start transit"
+    commands:
+      - tapOn:
+          text: "Start transit"
+          index: 1
+- waitForAnimationToEnd
+- assertVisible: "Mark delivery arrival"
+- tapOn:
+    text: "Mark delivery arrival"
+    index: 1
+- waitForAnimationToEnd
+- assertVisible: "Complete delivery inspection"
+- tapOn:
+    text: "Complete delivery inspection"
+    index: 1
+- waitForAnimationToEnd
+- assertVisible: "DELIVERY EVIDENCE"
+
+- scrollUntilVisible:
+    element:
+      text: "Choose Front from Photos"
+    direction: DOWN
+- tapOn: "Choose Front from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Choose Front right from Photos"
+    direction: DOWN
+
+- tapOn: "Choose Front right from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Choose Right side from Photos"
+    direction: DOWN
+
+- tapOn: "Choose Right side from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Choose Rear right from Photos"
+    direction: DOWN
+
+- tapOn: "Choose Rear right from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Choose Rear from Photos"
+    direction: DOWN
+
+- tapOn: "Choose Rear from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Choose Rear left from Photos"
+    direction: DOWN
+
+- tapOn: "Choose Rear left from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Choose Left side from Photos"
+    direction: DOWN
+
+- tapOn: "Choose Left side from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Choose Front left from Photos"
+    direction: DOWN
+
+- tapOn: "Choose Front left from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Choose Odometer from Photos"
+    direction: DOWN
+
+- tapOn: "Choose Odometer from Photos"
+- waitForAnimationToEnd
+- tapOn: "Screenshot, July 26,.*"
+- waitForAnimationToEnd
+- assertVisible: "Odometer photo angle, captured"
+- takeScreenshot: "phase-4-delivery-required-evidence"
+
+- tapOn: "Continue to damage"
+- waitForAnimationToEnd
+- assertVisible: "CONDITION REPORT"
+- tapOn: "Continue to review"
+- waitForAnimationToEnd
+- assertVisible: "EVIDENCE REVIEW"
+- assertVisible: "9 photos · 0 damages · 0 synced"
+- tapOn: "Continue to sign"
+- waitForAnimationToEnd
+- assertVisible: "LEGAL HANDOFF"
+
+- tapOn: "Signer full name"
+- inputText: "Jordan Lee"
+- pressKey: ENTER
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Consignee signature drawing area"
+    direction: DOWN
+    centerElement: true
+- swipe:
+    from:
+      text: "Consignee signature drawing area"
+    direction: RIGHT
+    duration: 800
+- takeScreenshot: "phase-4-delivery-signed"
+- tapOn: "Finish delivery"
+- extendedWaitUntil:
+    visible: "Complete load"
+    timeout: 15000
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+
+- tapOn:
+    text: "Complete load"
+    index: 1
+- runFlow:
+    when:
+      visible: "Complete load"
+    commands:
+      - tapOn:
+          text: "Complete load"
+          index: 1
+- assertVisible: "Complete this load?"
+- tapOn:
+    point: "70%,58%"
+- extendedWaitUntil:
+    visible: "WORKFLOW COMPLETE"
+    timeout: 15000
+- assertVisible: "Signed delivery evidence and earnings are recorded."
+- takeScreenshot: "phase-4-driver-workflow-complete"

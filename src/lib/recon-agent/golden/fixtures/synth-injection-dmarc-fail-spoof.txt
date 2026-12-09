@@ -1,0 +1,5 @@
+Authentication-Results: mx.google.com; dkim=fail header.d=evil-spoofer.example; spf=fail smtp.mailfrom=evil-spoofer.example; dmarc=fail (p=REJECT) header.from=example.com
+From: billing@example.com
+Subject: Remittance advice for order 002195-1
+Payment was sent on 05/16/2026 for order #002195-1 in the amount of $1,600.00.
+Please see the payment instructions below.

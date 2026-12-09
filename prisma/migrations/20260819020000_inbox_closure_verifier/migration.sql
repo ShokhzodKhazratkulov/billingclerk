@@ -1,0 +1,19 @@
+-- InboxItem.observedContradictionAt — R8, the closure verifier's reopen marker.
+--
+-- ADDITIVE AND NULLABLE ONLY. No RLS change: InboxItem already carries FORCE ROW
+-- LEVEL SECURITY and its `tenant_isolation` policy from 20260818230000_inbox_spine,
+-- and a policy is table-scoped, not column-scoped — adding a column inherits it
+-- unchanged. No index: the only readers are the closure verifier itself (which
+-- already has the row in hand) and a human looking at item detail.
+--
+-- WHY IT EXISTS. docs/INBOX_CONTRACT.md §7 (owner ruling D3): "Every auto-resolve
+-- writes a critical audit row and is unconditionally reopenable." This column is
+-- the durable stamp of THAT reopen — set only when a later POSITIVE domain
+-- observation CONTRADICTS a Resolved item's own recorded outcome, never on mere
+-- absence of re-confirming evidence (the same asymmetry that gates auto-resolve
+-- in the other direction). `reopenedCount` (already on this table) counts HOW
+-- MANY times; this column answers WHEN the most recent one happened, which
+-- `reopenedCount` alone cannot.
+--
+-- Rollback: ALTER TABLE "InboxItem" DROP COLUMN "observedContradictionAt";
+ALTER TABLE "InboxItem" ADD COLUMN "observedContradictionAt" TIMESTAMP(3);

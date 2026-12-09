@@ -1,0 +1,31 @@
+Subject: New payment issued from Carpool Logistics
+[Carpool Logistics](https://my.carpoollogistics.com)
+
+# Remittance Advice
+
+## Thank you for partnering with Carpool!
+
+A payment to your bank account has been issued for the loads below. Please see details and estimated deposit date below.
+
+## Carrier Information:
+JKX LOGISTICS LLC 
+    100 Redacted St, Redacted, ST 00000
+
+## Payment Summary:
+Transaction ID:  136287 
+    Submitted Date:  08/28/2026
+    Bank Name:  BANK OF AMERICA N.A.
+    Account Number (last 4 digits):  ····4811
+    Payment Total:  $1,200.00
+    Payment Method:  ACH  
+    Payment is delivered in 1 to 2 business days. 
+
+## Payment Details:
+| Load        | Delivery Date | VIN(s)        | Amount Paid   |
+        | :---------- |:------------- |:------------- |:------------- |
+                    |311272|08/25/2026|1FTBF2BA3TED95405|$1,200.00
+
+Thanks,
+Carpool Logistics
+
+© 2026 Carpool Logistics. All rights reserved.

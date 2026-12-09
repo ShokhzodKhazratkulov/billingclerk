@@ -1,0 +1,133 @@
+appId: com.billingclerk.ios
+---
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd
+
+# Owner: only implemented surfaces are exposed.
+- assertVisible: "Morning, Avery"
+- assertVisible: "Today"
+- assertVisible: "Loads"
+- assertVisible: "More"
+- assertNotVisible: "Money"
+- assertNotVisible: "Team"
+- tapOn: "Loads"
+- waitForAnimationToEnd
+- assertVisible: "Search loads"
+- tapOn: "More"
+- waitForAnimationToEnd
+- assertVisible: "Preview roles"
+
+# Administrator
+- scrollUntilVisible:
+    element:
+      text: "Administrator"
+    direction: DOWN
+- tapOn: "Administrator"
+- waitForAnimationToEnd
+- tapOn: "Today"
+- waitForAnimationToEnd
+- assertVisible: "Morning, Jordan"
+- assertNotVisible: "Operations"
+- assertNotVisible: "Compliance"
+- tapOn: "Loads"
+- waitForAnimationToEnd
+- assertVisible: "Search loads"
+- tapOn: "More"
+- waitForAnimationToEnd
+
+# Dispatcher
+- scrollUntilVisible:
+    element:
+      text: "Dispatcher"
+    direction: DOWN
+- tapOn: "Dispatcher"
+- waitForAnimationToEnd
+- tapOn: "Today"
+- waitForAnimationToEnd
+- assertVisible: "Morning, Sam"
+- assertNotVisible: "Dispatch"
+- assertNotVisible: "Inbox"
+- assertNotVisible: "Drivers"
+- tapOn: "Loads"
+- waitForAnimationToEnd
+- assertVisible: "Search loads"
+- tapOn: "More"
+- waitForAnimationToEnd
+
+# Accountant
+- scrollUntilVisible:
+    element:
+      text: "Accountant"
+    direction: DOWN
+- tapOn: "Accountant"
+- waitForAnimationToEnd
+- tapOn: "Today"
+- waitForAnimationToEnd
+- assertVisible: "Morning, Priya"
+- assertNotVisible: "Billing"
+- assertNotVisible: "Payments"
+- assertNotVisible: "Settlements"
+- assertNotVisible: "Reports"
+- tapOn: "Loads"
+- waitForAnimationToEnd
+- assertVisible: "Search loads"
+- tapOn: "More"
+- waitForAnimationToEnd
+
+# Driver
+- scrollUntilVisible:
+    element:
+      text: "Driver"
+    direction: DOWN
+- tapOn: "Driver"
+- waitForAnimationToEnd
+- tapOn: "Today"
+- waitForAnimationToEnd
+- assertVisible: "Morning, Marcus"
+- assertNotVisible: "Inbox"
+- assertNotVisible: "Earnings"
+- tapOn: "Loads"
+- waitForAnimationToEnd
+- assertVisible: "Search loads"
+- tapOn: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+- waitForAnimationToEnd
+- assertVisible: "Loads"
+- assertVisible: "Open Delivery inspection for load BC-10482"
+- tapOn: "Loads"
+- waitForAnimationToEnd
+- assertVisible: "Search loads"
+- tapOn: "More"
+- waitForAnimationToEnd
+
+# Read-only gets Overview and no inspection mutation affordance.
+- scrollUntilVisible:
+    element:
+      text: "Read-only"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "Signal Lane · native iOS workspace"
+    direction: DOWN
+- tapOn: "Read-only"
+- waitForAnimationToEnd
+- tapOn: "Overview"
+- waitForAnimationToEnd
+- assertVisible: "Morning, Taylor"
+- assertVisible: "Overview"
+- assertNotVisible: "Today"
+- assertNotVisible: "Reports"
+- assertNotVisible: "Activity"
+- tapOn: "Loads"
+- waitForAnimationToEnd
+- assertVisible: "Search loads"
+- tapOn: "Open load BC-10482, from Manheim, PA to Raleigh, NC"
+- waitForAnimationToEnd
+- assertVisible: "Loads"
+- assertNotVisible: "Open Delivery inspection for load BC-10482"
+- tapOn: "Loads"
+- waitForAnimationToEnd
+- assertVisible: "Search loads"
+- tapOn: "More"
+- waitForAnimationToEnd
+- assertVisible: "Preview roles"

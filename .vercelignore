@@ -1,0 +1,19 @@
+# Local secrets are supplied by Vercel environments, never uploaded from disk.
+.env
+.env.local
+.env.development
+.env.production
+
+# Local web/mobile build products and tool state are not deployment inputs.
+.next/
+node_modules/
+.claude-dd/
+.claude/
+.gstack/
+.audit-build/
+.agents/
+apps/mobile/
+test-results/
+__pycache__/
+tsconfig.tsbuildinfo
+phase-pti-*.png

@@ -1,0 +1,526 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$extensions": {
+    "com.haulspan.tokens": {
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "identity": "OWNER-LOCKED 2026-08-17 — 'Canvas + Ink + Electric Blue, status as punctuation'. THE LAW: actionBlue is the ONLY hue permitted to signal an action. It never paints status, ground, info, borders, or decoration. The ground is neutral (zero brand tint) so the one signal actually signals. Midnight is the instrument surface — the single dramatic moment. Dark mode is re-derived on the carbon ladder, never inverted. Status is a tiny dot + muted text by default; green/amber/red are rationed to genuine terminal-good/needs-attention/danger punctuation, never decorative fills. Teal, steel-blue-as-status, and violet ('recommendation') are retired — those roles now resolve to the ink-muted family or are gone outright. Info banners are neutral (ink-muted text on a quiet ink-tinted container), not a fourth brand hue — 'info' is a container shape, not a signal. Route-endpoint waypoint markers (the origin/destination tiles on load detail) may carry amber/green as directional identity rather than status — a reference-matched exception (SuperDispatch's amber-origin/green-destination idiom) to the terminal-good ration; status text and dots everywhere else still obey it."
+    }
+  },
+  "foundation": {
+    "color": {
+      "midnight": {
+        "$type": "color",
+        "$value": "#0B1220"
+      },
+      "midnightRaised": {
+        "$type": "color",
+        "$value": "#111D32"
+      },
+      "carbon": {
+        "$type": "color",
+        "$value": "#0A0C10"
+      },
+      "carbonRaised": {
+        "$type": "color",
+        "$value": "#12161D"
+      },
+      "carbonElevated": {
+        "$type": "color",
+        "$value": "#1A1F27"
+      },
+      "carbonControl": {
+        "$type": "color",
+        "$value": "#232A34"
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "#10151C"
+      },
+      "inkMuted": {
+        "$type": "color",
+        "$value": "#5A6472"
+      },
+      "canvas": {
+        "$type": "color",
+        "$value": "#F6F7F8"
+      },
+      "white": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "#EEF0F2"
+      },
+      "line": {
+        "$type": "color",
+        "$value": "#E4E7EA"
+      },
+      "lineStrong": {
+        "$type": "color",
+        "$value": "#C9CFD6"
+      },
+      "darkLine": {
+        "$type": "color",
+        "$value": "#2E3540"
+      },
+      "darkLineStrong": {
+        "$type": "color",
+        "$value": "#5A6675"
+      },
+      "darkText": {
+        "$type": "color",
+        "$value": "#F2F4F6"
+      },
+      "darkTextMuted": {
+        "$type": "color",
+        "$value": "#A9B1BB"
+      },
+      "actionBlue": {
+        "$type": "color",
+        "$value": "#2952F5"
+      },
+      "actionBlueHover": {
+        "$type": "color",
+        "$value": "#1E43E0"
+      },
+      "actionBlueActive": {
+        "$type": "color",
+        "$value": "#1736C4"
+      },
+      "actionBlueSoft": {
+        "$type": "color",
+        "$value": "#EAEEFE"
+      },
+      "darkActionBlue": {
+        "$type": "color",
+        "$value": "#6E8CFB"
+      },
+      "darkActionBlueHover": {
+        "$type": "color",
+        "$value": "#8FA6FC"
+      },
+      "darkActionBlueActive": {
+        "$type": "color",
+        "$value": "#5B7BF8"
+      },
+      "darkActionBlueSoft": {
+        "$type": "color",
+        "$value": "#1B2440"
+      },
+      "markBlueFour": {
+        "$type": "color",
+        "$value": "#A5B8FD"
+      },
+      "success": {
+        "lightBase": {
+          "$type": "color",
+          "$value": "#1F7A55"
+        },
+        "lightContainer": {
+          "$type": "color",
+          "$value": "#E3F1E9"
+        },
+        "darkBase": {
+          "$type": "color",
+          "$value": "#58C991"
+        },
+        "darkContainer": {
+          "$type": "color",
+          "$value": "#112B21"
+        }
+      },
+      "warning": {
+        "lightBase": {
+          "$type": "color",
+          "$value": "#9F530B"
+        },
+        "lightContainer": {
+          "$type": "color",
+          "$value": "#FBF0DC"
+        },
+        "darkBase": {
+          "$type": "color",
+          "$value": "#F0AA54"
+        },
+        "darkContainer": {
+          "$type": "color",
+          "$value": "#34230E"
+        }
+      },
+      "danger": {
+        "lightBase": {
+          "$type": "color",
+          "$value": "#B83A43"
+        },
+        "lightContainer": {
+          "$type": "color",
+          "$value": "#FBEAEC"
+        },
+        "darkBase": {
+          "$type": "color",
+          "$value": "#F27B82"
+        },
+        "darkContainer": {
+          "$type": "color",
+          "$value": "#37171B"
+        }
+      },
+      "info": {
+        "lightBase": {
+          "$type": "color",
+          "$comment": "NEUTRALIZED 2026-08-17: info is a container shape, not a signal — base is ink-muted-strength neutral text, not a brand hue.",
+          "$value": "{foundation.color.inkMuted}"
+        },
+        "lightContainer": {
+          "$type": "color",
+          "$comment": "Same quiet control fill mobile foundation.ts calls 'surfaceMuted' — the neutral step used for every other quiet fill, not a tinted info container.",
+          "$value": "{foundation.color.sunken}"
+        },
+        "darkBase": {
+          "$type": "color",
+          "$comment": "NEUTRALIZED 2026-08-17: dark-mode counterpart of the ink-muted neutral base above.",
+          "$value": "{foundation.color.darkTextMuted}"
+        },
+        "darkContainer": {
+          "$type": "color",
+          "$comment": "carbonControl — the same dark quiet-fill step mobile foundation.ts uses for surfaceMuted, deliberately NOT carbon (that would collapse the container onto the canvas, invisible, as the Opus review already found for surfaceMuted).",
+          "$value": "{foundation.color.carbonControl}"
+        }
+      }
+    }
+  },
+  "semantic": {
+    "color": {
+      "surface": {
+        "canvas": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.canvas}",
+            "dark": "{foundation.color.carbon}"
+          }
+        },
+        "raised": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.white}",
+            "dark": "{foundation.color.carbonRaised}"
+          }
+        },
+        "sunken": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.sunken}",
+            "dark": "{foundation.color.carbon}"
+          }
+        },
+        "elevated": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.white}",
+            "dark": "{foundation.color.carbonElevated}"
+          }
+        },
+        "header": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.canvas}",
+            "dark": "{foundation.color.carbonRaised}"
+          }
+        },
+        "selected": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.actionBlueSoft}",
+            "dark": "{foundation.color.darkActionBlueSoft}"
+          }
+        }
+      },
+      "text": {
+        "primary": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.ink}",
+            "dark": "{foundation.color.darkText}"
+          }
+        },
+        "secondary": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.inkMuted}",
+            "dark": "{foundation.color.darkTextMuted}"
+          }
+        },
+        "onAction": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.white}",
+            "dark": "{foundation.color.carbon}"
+          }
+        }
+      },
+      "action": {
+        "primary": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.actionBlue}",
+            "dark": "{foundation.color.darkActionBlue}"
+          }
+        },
+        "primary-hover": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.actionBlueHover}",
+            "dark": "{foundation.color.darkActionBlueHover}"
+          }
+        },
+        "primary-active": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.actionBlueActive}",
+            "dark": "{foundation.color.darkActionBlueActive}"
+          }
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": {
+          "light": "{foundation.color.actionBlue}",
+          "dark": "{foundation.color.darkActionBlue}"
+        }
+      },
+      "border": {
+        "subtle": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.line}",
+            "dark": "{foundation.color.darkLine}"
+          }
+        },
+        "strong": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.inkMuted}",
+            "dark": "{foundation.color.darkLineStrong}"
+          }
+        }
+      },
+      "feedback": {
+        "success": {
+          "base": {
+            "$type": "color",
+            "$value": {
+              "light": "{foundation.color.success.lightBase}",
+              "dark": "{foundation.color.success.darkBase}"
+            }
+          },
+          "container": {
+            "$type": "color",
+            "$value": {
+              "light": "{foundation.color.success.lightContainer}",
+              "dark": "{foundation.color.success.darkContainer}"
+            }
+          }
+        },
+        "warning": {
+          "base": {
+            "$type": "color",
+            "$value": {
+              "light": "{foundation.color.warning.lightBase}",
+              "dark": "{foundation.color.warning.darkBase}"
+            }
+          },
+          "container": {
+            "$type": "color",
+            "$value": {
+              "light": "{foundation.color.warning.lightContainer}",
+              "dark": "{foundation.color.warning.darkContainer}"
+            }
+          }
+        },
+        "danger": {
+          "base": {
+            "$type": "color",
+            "$value": {
+              "light": "{foundation.color.danger.lightBase}",
+              "dark": "{foundation.color.danger.darkBase}"
+            }
+          },
+          "container": {
+            "$type": "color",
+            "$value": {
+              "light": "{foundation.color.danger.lightContainer}",
+              "dark": "{foundation.color.danger.darkContainer}"
+            }
+          }
+        },
+        "info": {
+          "base": {
+            "$type": "color",
+            "$value": {
+              "light": "{foundation.color.info.lightBase}",
+              "dark": "{foundation.color.info.darkBase}"
+            }
+          },
+          "container": {
+            "$type": "color",
+            "$value": {
+              "light": "{foundation.color.info.lightContainer}",
+              "dark": "{foundation.color.info.darkContainer}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "domain": {
+    "color": {
+      "trip": {
+        "planning": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.inkMuted}",
+            "dark": "{foundation.color.darkTextMuted}"
+          }
+        },
+        "ready": {
+          "$type": "color",
+          "$comment": "REMAPPED 2026-08-17: teal retired. Ready is punctuation, not a fourth hue — same ink-muted family as trip.planning.",
+          "$value": {
+            "light": "{foundation.color.inkMuted}",
+            "dark": "{foundation.color.darkTextMuted}"
+          }
+        },
+        "released": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.info.lightBase}",
+            "dark": "{foundation.color.info.darkBase}"
+          }
+        },
+        "in-progress": {
+          "$type": "color",
+          "$comment": "REMAPPED 2026-08-17: tealDeep/tealBrightDeep retired. In-progress is punctuation, not a fourth hue — same ink family as trip.completed.",
+          "$value": {
+            "light": "{foundation.color.ink}",
+            "dark": "{foundation.color.darkText}"
+          }
+        },
+        "all-delivered": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.success.lightBase}",
+            "dark": "{foundation.color.success.darkBase}"
+          }
+        },
+        "completed": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.ink}",
+            "dark": "{foundation.color.darkText}"
+          }
+        },
+        "cancelled": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.danger.lightBase}",
+            "dark": "{foundation.color.danger.darkBase}"
+          }
+        }
+      },
+      "capacity": {
+        "assigned": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.actionBlue}",
+            "dark": "{foundation.color.darkActionBlue}"
+          }
+        },
+        "available": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.lineStrong}",
+            "dark": "{foundation.color.darkLineStrong}"
+          }
+        },
+        "unknown": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.inkMuted}",
+            "dark": "{foundation.color.darkTextMuted}"
+          }
+        },
+        "over-limit": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.danger.lightBase}",
+            "dark": "{foundation.color.danger.darkBase}"
+          }
+        }
+      },
+      "finance": {
+        "paid": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.success.lightBase}",
+            "dark": "{foundation.color.success.darkBase}"
+          }
+        },
+        "overdue": {
+          "$type": "color",
+          "$value": {
+            "light": "{foundation.color.danger.lightBase}",
+            "dark": "{foundation.color.danger.darkBase}"
+          }
+        }
+      }
+    }
+  },
+  "component": {
+    "color": {
+      "navigation": {
+        "chassis": {
+          "$type": "color",
+          "$value": "{foundation.color.midnight}"
+        },
+        "raised": {
+          "$type": "color",
+          "$value": "{foundation.color.midnightRaised}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{foundation.color.white}"
+        },
+        "textMuted": {
+          "$type": "color",
+          "$value": "{foundation.color.darkTextMuted}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{foundation.color.darkLineStrong}"
+        }
+      },
+      "mark": {
+        "slotOne": {
+          "$type": "color",
+          "$value": "{foundation.color.actionBlueActive}"
+        },
+        "slotTwo": {
+          "$type": "color",
+          "$value": "{foundation.color.actionBlue}"
+        },
+        "slotThree": {
+          "$type": "color",
+          "$value": "{foundation.color.darkActionBlue}"
+        },
+        "slotFour": {
+          "$type": "color",
+          "$value": "{foundation.color.markBlueFour}"
+        }
+      }
+    }
+  }
+}

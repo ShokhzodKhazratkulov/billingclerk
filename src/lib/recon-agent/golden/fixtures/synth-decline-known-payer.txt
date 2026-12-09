@@ -1,0 +1,2 @@
+Subject: Payment request rejected for order 17599999
+Your payment request was rejected. Requested amount $425.00.

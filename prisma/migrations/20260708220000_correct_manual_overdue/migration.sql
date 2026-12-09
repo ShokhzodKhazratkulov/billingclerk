@@ -1,0 +1,47 @@
+-- Data-correction (Phase C, PR-C1): demote stale MANUAL "Overdue" statuses.
+--
+-- Before this PR, invoiceStatus="Overdue" was a hand-pickable dropdown value with
+-- ZERO enforcement tying it to the actual dueDate (billing-columns.tsx), plus two
+-- historical one-off scripts (apply-billing-unpaid.mjs, backfill-due-dates.mjs) that
+-- wrote it. Those scripts derived it as `due < today ? "Overdue" : "Sent"`, so a row
+-- carrying "Overdue" WITHOUT being genuinely past due is inconsistent with the new
+-- cron-owned semantics (billed AND 1+ calendar day past dueDate AND unpaid).
+--
+-- This PR makes the cron the ONLY writer of "Overdue" (a TWO-WAY date-sync: it
+-- promotes billed+unpaid past-due rows to "Overdue" AND demotes "Overdue" back to
+-- "Sent" when the row is no longer past due — deriveOverdueDemoteUpdate) and
+-- removes the manual option. Any pre-existing "Overdue" row that is NOT actually
+-- past due (no dueDate, or a dueDate that is today-or-future) could only have come
+-- from a manual mis-set (or a since-changed dueDate); "Sent" is the exact demotion
+-- target the historical scripts would have given those rows. So: set such rows
+-- back to "Sent". The cron's demote branch would also correct these on its first
+-- run — this migration is the deploy-time IMMEDIATE correction (no wrong label in
+-- the UI until 08:00), and the cron re-promotes any that ARE genuinely past due
+-- on its next run (idempotent, set-based), so this can only ever FIX drift,
+-- never lose a real overdue.
+--
+-- BOUNDARY (must match the cron's deriveOverdueUpdate/deriveOverdueDemoteUpdate
+-- EXACTLY): "past due" = 1+ FULL calendar day, i.e. dueDate STRICTLY BEFORE the
+-- start of today UTC. A row due TODAY is NOT past due — so it must be DEMOTED
+-- here (kept-condition is strictly-past-due only). A bare `> now()` would fail
+-- that: a dueDate at today 00:00 UTC with a deploy at ~14:00 UTC is not
+-- `> now()`, so a due-today row would wrongly KEEP "Overdue" until the next
+-- cron demote pass.
+--
+-- Type/TZ reasoning for the boundary expression: "dueDate" is TIMESTAMP(3)
+-- WITHOUT time zone (Prisma DateTime — values are UTC instants by app
+-- convention). `now()` is timestamptz; `now() AT TIME ZONE 'utc'` converts it
+-- to a plain timestamp expressing the current UTC wall-clock REGARDLESS of the
+-- session TimeZone (Neon's session is UTC today, but this makes the migration
+-- correct under any session TZ, and keeps the comparison timestamp-vs-timestamp
+-- with no implicit timestamptz coercion). `date_trunc('day', ...)` then yields
+-- today 00:00:00 UTC — the same boundary as the cron's startOfDayUTC(now).
+--
+-- Determinism: migrations run once at deploy time, so the boundary is evaluated
+-- then and the result is self-describing (the comment above states the intent).
+-- All predicates are POSITIVE / NULL-explicit (C-1 safe): `= 'Overdue'`,
+-- `IS NULL OR >=` — no Prisma `{not:}`-style bare `<>` that would drop NULLs.
+UPDATE "Financials"
+SET "invoiceStatus" = 'Sent'
+WHERE "invoiceStatus" = 'Overdue'
+  AND ("dueDate" IS NULL OR "dueDate" >= date_trunc('day', now() AT TIME ZONE 'utc'));

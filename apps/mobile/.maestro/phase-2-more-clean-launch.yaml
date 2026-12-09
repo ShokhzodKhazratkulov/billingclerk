@@ -1,0 +1,12 @@
+appId: com.billingclerk.ios
+---
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd
+- assertVisible: "Morning, Avery"
+- tapOn: "More"
+- waitForAnimationToEnd
+- assertVisible: "Signal Lane Transport"
+- assertVisible: "Account & app"
+- assertVisible: "ACTIVE SESSION"
+- takeScreenshot: "phase-2-more-clean-launch"

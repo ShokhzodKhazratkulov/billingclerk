@@ -1,0 +1,39 @@
+{
+  "name": "haulspan",
+  "version": "1.0.0",
+  "description": "Operate Haulspan and audit Billing against connected evidence.",
+  "author": {
+    "name": "Haulspan"
+  },
+  "homepage": "https://billing-clerk.vercel.app",
+  "license": "Proprietary",
+  "keywords": [
+    "haulspan",
+    "tms",
+    "billing",
+    "payment audit",
+    "car hauling"
+  ],
+  "skills": "./skills/",
+  "apps": "./.app.json",
+  "interface": {
+    "displayName": "Haulspan",
+    "shortDescription": "TMS operations and evidence-first Billing audits",
+    "longDescription": "Use the authorized Haulspan organization to review TMS records, inspect Billing, reconcile structured evidence from connected Gmail and bank services, and run only the role-gated actions exposed by Haulspan.",
+    "developerName": "Haulspan",
+    "category": "Business",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://billing-clerk.vercel.app",
+    "defaultPrompt": [
+      "Audit open invoices against Gmail and bank evidence",
+      "Show the Billing items that need action",
+      "Find a load and explain its Billing status"
+    ],
+    "brandColor": "#0B1220",
+    "composerIcon": "./assets/icon.svg"
+  }
+}

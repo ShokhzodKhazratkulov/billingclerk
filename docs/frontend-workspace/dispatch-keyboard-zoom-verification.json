@@ -1,0 +1,81 @@
+{
+  "application": "http://localhost:3008",
+  "environment": "optimized local build; disposable sample tenant",
+  "result": "8 passed",
+  "durationSeconds": 11.7,
+  "checks": {
+    "existingWeekSuite": {
+      "passed": 5,
+      "covers": [
+        "lane, seeded card and gross footer",
+        "week pager and This week URL",
+        "click opens drawer, Escape closes",
+        "Enter opens drawer",
+        "past week empty state"
+      ]
+    },
+    "focusedWeek": {
+      "passed": true,
+      "covers": [
+        "no nested interactive controls",
+        "vehicle disclosure Enter and Space",
+        "status Enter and Escape",
+        "Show more/fewer keyboard and focus",
+        "Space drag and Escape cancellation",
+        "Enter inspector and Escape focus return",
+        "undated holding closed/open keyboard semantics"
+      ],
+      "openStatusAxeViolations": [],
+      "expandedWeekAxeViolations": []
+    },
+    "focusedBoard": {
+      "passed": true,
+      "covers": [
+        "Enter inspector, Escape and focus return",
+        "Space drag, Escape and focus return"
+      ],
+      "axeViolations": []
+    },
+    "nativeZoom": {
+      "passed": true,
+      "method": "temporary Chromium profile and localhost-only extension chrome.tabs.setZoom(tabId,2); no CSS zoom or CDP page scale emulation",
+      "zoomFactor": 2,
+      "outerViewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "innerWidth": 683,
+      "devicePixelRatio": 2,
+      "visualViewportScale": 1,
+      "documentWidth": 683,
+      "layouts": [
+        "Week",
+        "Board"
+      ],
+      "inspectorKeyboardOpenCloseFocusReturn": true,
+      "profilesDeletedAfterRun": true
+    }
+  },
+  "writeRequestsFromFocusedUI": 0,
+  "statusFixMeasurement": {
+    "openContentOpacityBefore": 0.25,
+    "contrastBefore": 1.73,
+    "openContentOpacityAfter": 1,
+    "foregroundAfter": "rgb(16, 21, 28)",
+    "closedPopupDisplay": "none",
+    "closedListboxRect": {
+      "width": 0,
+      "height": 0
+    }
+  },
+  "keyboardTimingFinalMilliseconds": {
+    "SpaceCapture": 1743.9,
+    "sensorListenerAttached": 1759.2,
+    "EscapeCapture": 1771.1,
+    "cancelSucceeded": true
+  },
+  "notes": [
+    "An intermittent prior dev-server drag-cancel assertion did not reproduce in the final optimized run; no shared DnD product changes were made.",
+    "Screenshots attached as test body buffers were not retained by the list reporter; no Week/Board PNG artifact exists from the 8-test run."
+  ]
+}
